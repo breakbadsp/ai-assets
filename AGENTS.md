@@ -93,5 +93,6 @@ do the work.
 - `create-formal-verification-skill`: concurrency, retries, state machines, parsers, or unsafe code need more than tests.
 - `maintain-formal-verification-skill`: code under a formal check changed without a recheck.
 - `statechart`: checking a TLA+ model of states and showing a bug as a path.
+- `everystate`: checking a TLA+ model with no Java, or checking a recorded run against a model.
 - `tdd`: a bug or a requirement with a cheap test target; write the failing test first.
 - `unslop`: cutting AI-style wording from prose you write.
