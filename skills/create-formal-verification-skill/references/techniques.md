@@ -15,7 +15,7 @@ Use the cheapest technique that covers the risk in all cases that matter. Start 
 | 7 | Mutation testing | The tests detect a change in the code. It checks the tests. | Mull, Stryker, mutmut, cargo-mutants | Medium |
 | 8 | Model-based stateful test | The code matches a simple reference model over random operation sequences. | RapidCheck state, Hypothesis `RuleBasedStateMachine`, fast-check `commands` | Medium |
 | 9 | Concurrency testing | No race or deadlock in the explored interleavings. | TSan, Loom, Coyote, Jepsen-style fault injection | Medium |
-| 10 | Design model checking | Every order of events in the model is safe, and the system makes progress, within bounds. | TLA+ with TLC or Apalache, P, Alloy | Medium to high |
+| 10 | Design model checking | Every order of events in the model is safe, and the system makes progress, within bounds. | TLA+ with TLC, Apalache, or everystate, P, Alloy | Medium to high |
 | 11 | Bounded model checking of code | No assertion failure or undefined behavior for every input up to a bound. | CBMC, ESBMC, Kani | Medium |
 | 12 | Symbolic execution | Inputs that reach a bug, found by path exploration. | KLEE, Crucible | Medium to high |
 | 13 | Deductive verification | The code meets its contracts for every input, with no bound. | Dafny, Frama-C WP, SPARK, Verus, Prusti | High |
