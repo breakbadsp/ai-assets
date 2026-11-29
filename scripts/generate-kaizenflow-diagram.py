@@ -57,7 +57,7 @@ STAGES = [
             'No skill and more such changes ahead: create one in a separate PR first.',
             'Push once, when all code is written: local targeted tests until then.',
             'Run $HOME/ai/scripts/kaizen-checks.sh before the push. CI runs it too.',
-            'Open the PR with /ship when the CLI allows it, else by hand. Stop any watch before review.',
+            'Open the PR with gh pr create. Do not start /ship or /steward.',
             'PR body: spec, proof table, and the safety fact.',
         ]),
     ]),
