@@ -89,6 +89,7 @@ Fix in the context that wrote the code: this session, or the same builder. For a
 
 ## Hard limits
 
+- Before you choose or change a system design, read `$HOME/ai/skills/system-design-in-five-pages/SKILL.md`. Use it to find the relevant child skills, then read their original pages before you decide.
 - At every stage, ask yourself, "If I own this codebase and must maintain it for its lifetime, will this decision keep the code easy to read, understand, and scale?" Use the answer to guide your decision. Include this question in every delegated task.
 - Never weaken a test, property, model, or verification journey to make it pass. A failure is a finding until you prove the check wrong.
 - Never merge with an open `blocker` or `major`, an open user-raised `critical` issue, or a failed or cancelled check.
