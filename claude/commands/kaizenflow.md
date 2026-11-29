@@ -21,6 +21,8 @@ Ask the user only what blocks the work, in one message. Write other assumptions 
 
 Judge by what a mistake costs, not by line count or path. A depth that the user names is the minimum. In doubt, go one level deeper.
 
+Before you plan new code, use `principle-subtract-before-you-add` to inspect existing parts and callers. Decide what to remove or reuse.
+
 Before code, write the spec at the top of the PR body:
 
 - Behavior: what changes, in the user's words.
@@ -130,7 +132,7 @@ Each call reads the full context again, so the cost of this session is calls tim
 Ask the question. Read the skill in `$HOME/ai/skills/` only when the question does not settle the matter.
 
 - Does this need to exist? Would the requirement still hold without it? (`no-parts-is-best-parts`)
-- What can I delete first? What is the smallest diff? (`principle-subtract-before-you-add`, `principle-laziness-protocol`)
+- What is the smallest diff? (`principle-laziness-protocol`)
 - Is the requirement testable? Which gap changes the result? (`FiveCsReview`)
 - Did the test fail before the change, for the intended reason? (`tdd`)
 - Could the bug hide in an order of events or an input that no test lists? Can a model or a verifier check all of them? (`create-formal-verification-skill`, `statechart`)

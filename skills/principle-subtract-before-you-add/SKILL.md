@@ -1,18 +1,15 @@
 ---
 name: principle-subtract-before-you-add
-description: "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base."
+description: "Before building or changing code, inspect existing parts and callers. Remove what you can, reuse what fits, and extract shared code only when it reduces the total number of parts."
 disable-model-invocation: true
 ---
 
 # Subtract Before You Add
 
-When evolving a system, remove complexity first, then build. Default to subtraction.
+Before you design or write code, inspect the existing implementations and their callers. Look for behavior they already share and parts you can remove.
 
-Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
+- Remove obsolete code, redundant checks, and unused references first. Preserve behavior that callers still need.
+- Reuse an existing part if it meets the requirement. Keep new behavior local when it has one use.
+- Extract a shared part only when current callers need the same behavior and it reduces the total number of parts. Name the callers and the parts you can remove. Compare the totals before and after. Include the new part and any adapters. Move the callers and remove the old parts in the same change.
 
-- Sequence removal before construction
-- Cut before you polish (get to the minimum before investing in quality)
-- Design for observed usage, not speculative edge cases
-- No speculative validators, parsers, or guards beyond what the spec demands
-- Simplify prompts (remove redundant instructions, excessive templates)
-- When a reference has no novel content, delete it rather than leaving a stub
+Use the same rule for prompts. Remove redundant instructions, excess templates, and references that add no information.
