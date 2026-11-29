@@ -36,7 +36,7 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
 
 - For each test, property, model, verification journey, or verification skill that the change touches or needs, decide: create, update, keep, or remove. Give a one-line reason.
 - Pick the cheapest technique that covers the risk. Use TLA+ only when the order of events is the risk and the area will change again. Always rerun an existing model that covers the changed code.
-- To check a TLA+ model with no Java, run `npx everystate <Model>.tla` ([everystate](https://github.com/mattzcarey/everystate), a model checker in Rust). It aims at full TLC compatibility but does not have it yet. Before you rely on its result, run the same model and config with TLC once. If the two disagree, stop and report. The `statechart` skill reads TLC output, so use TLC there.
+- To check a TLA+ model with no Java, use the `everystate` skill. It says when to confirm a result with TLC.
 - Weigh each check's value against its cost: the defect it catches and what that defect costs, against write time, CI time, flakiness, and the edits it forces later. Remove a check that duplicates a stronger one, tests implementation details, or is flaky with no fix.
 - During the build, update the plan when the design changes. Remove checks that the change makes redundant.
 

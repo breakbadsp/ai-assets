@@ -59,6 +59,9 @@ this repository does not include, and add the technique decision tables in
 `create-formal-verification-skill/references/techniques.md`. The `statechart` scripts download TLC 1.7.4
 (pinned by checksum) and Java through `mise` on the first run.
 
+`everystate` is a copy of the `formal-verification` skill from the npm package
+`everystate` 0.4.1, with the upstream MIT license. The skill lists its local changes.
+
 To copy the three adapted skills into a project, run:
 
 ```sh
