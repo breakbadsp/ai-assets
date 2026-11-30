@@ -37,7 +37,7 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
 - For each test, property, model, verification journey, or verification skill that the change touches or needs, decide: create, update, keep, or remove. Give a one-line reason.
 - Pick the cheapest technique that covers the risk. Use TLA+ only when the order of events is the risk and the area will change again. Always rerun an existing model that covers the changed code.
 - To check a TLA+ model with no Java, run `npx everystate <Model>.tla` ([everystate](https://github.com/mattzcarey/everystate), a model checker in Rust). It aims at full TLC compatibility but does not have it yet. Before you rely on its result, run the same model and config with TLC once. If the two disagree, stop and report. The `statechart` skill reads TLC output, so use TLC there.
-- Weigh each check's value against its cost: the defect it catches and what that defect costs, against write time, CI time, flakiness, and the edits it forces later. Remove a check that duplicates a stronger one, tests implementation details, or is flaky with no fix.
+- Weigh each check's value against its cost: the defect it catches and what that defect costs, against write time, check time, flakiness, and the edits it forces later. Remove a check that duplicates a stronger one, tests implementation details, or is flaky with no fix.
 - During the build, update the plan when the design changes. Remove checks that the change makes redundant.
 
 ## 2. Build
@@ -53,8 +53,8 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
   - turns each counterexample from a model into a test, and each invariant into an assertion or property test in the code.
 - At `deep`, write "x over y, and why" in the PR body first. If one fact decides the design and a cheap throwaway measurement exists, measure it.
 - Build in this session. Delegate to one fresh builder only when the work will clearly fill this context. Give it the goal, worktree, and branch. Ask it to return the PR URL, head SHA, and proof in a few lines. Keep the same builder for fixes.
-- Verify with `$HOME/ai/scripts/kaizen-checks.sh`. It maps the changed files and their blast radius to the checks in `.kaizen-checks`, and runs only those. Run it before the first push. CI runs the same script, so CI is the proof after that. If the repository has no `.kaizen-checks`, run its full check once before the first push.
-- Push once, when all code is written. Each push to an open PR starts a full CI run, and a run on unfinished code only slows the work. While you build, commit locally and run only the targeted tests. For a large change or a rewrite, push for backup only to a branch with no PR, and only when the repository CI does not run on branch pushes. Open the PR with `gh pr create` when the code is complete and `kaizen-checks.sh` passes.
+- Verify with `$HOME/ai/scripts/kaizen-checks.sh`. It maps the changed files and their blast radius to the checks in `.kaizen-checks`, and runs only those. Run it before the first push. There is no GitHub CI, because it costs money: every check runs on this machine. `kaizen-merge.sh` runs the same script again on the exact head before it merges. If the repository has no `.kaizen-checks`, run its full check once before the first push.
+- Push once, when all code is written. Each push to an open PR needs a fresh review, and the merge gate runs the checks again on the new head. While you build, commit locally and run only the targeted tests. For a large change or a rewrite, push for backup only to a branch with no PR. Open the PR with `gh pr create` when the code is complete and `kaizen-checks.sh` passes.
 - Do not start `/ship` or `/steward` in a KaizenFlow run. The reasons are in `docs/kaizenflow.md`. If a watch runs on the PR, type `/ship stop` before review and before merge.
 - Verification skills are part of the code. Find them in `.claude/skills/` (a `verify-<app>` skill with a feature map, and any skill that runs a model checker or prover).
   - A changed user feature: drive it with the verification skill and keep the evidence. Update its feature file in this PR.
@@ -86,7 +86,7 @@ Fix in the context that wrote the code: this session, or the same builder. For a
 
        $HOME/ai/scripts/kaizen-merge.sh <PR> <head SHA>
 
-   Add `--no-ci` only when no workflow covers the changed files. In that case, `$HOME/ai/scripts/kaizen-checks.sh --all` must pass on the final head first. If the repository has no `.kaizen-checks`, its full check must pass on the final head first.
+   Run it in a clean checkout of the head SHA, with the tools the checks need. It runs the selected checks on this machine, posts the result on the PR, and merges only that SHA. Do not add GitHub Actions or any other paid CI. Add `--all` to run every check, as the quality gate for a change to shared build or check files. The gate needs a `.kaizen-checks` file; add one to a repository that has none.
 
 ## Hard limits
 

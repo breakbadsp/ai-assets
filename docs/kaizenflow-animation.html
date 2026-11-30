@@ -26,7 +26,7 @@ const defs = [
   ['user',  'USER',             'USER',     'task in · report out',  'circle',  -90, C.cyan],
   ['checks','kaizen-checks.sh', 'checks.sh','only affected checks',  'square',  -50, C.cyan],
   ['pr',    'branch + PR',      'PR',       'head SHA',              'doc',     -10, C.cyan],
-  ['ci',    'CI',               'CI',       'runs the same script',  'square',   30, C.cyan],
+  ['ci',    'CHECKS',           'Checks',   'run on this machine',  'square',   30, C.cyan],
   ['gate',  'kaizen-merge.sh',  'merge.sh', 'closed · exact head',   'diamond',  70, C.amber],
   ['base',  'base branch',      'base',     '',                      'doc',     110, C.green],
   ['retro', 'retro .tsv',       'retro',    '0 rows',                'doc',     150, C.gray],
@@ -228,7 +228,7 @@ async function build(sha){
   N.checks.tint = null;
   await send('hub','pr','push','push');
   N.pr.sub = 'head ' + sha; N.pr.tint = C.cyan;
-  await send('pr','ci','trigger','CI', .9);
+  await send('pr','ci','trigger','checks', .9);
   N.ci.busy = true; N.ci.tint = null; N.hub.busy = false;
   await sleep(.4);
 }
@@ -252,14 +252,14 @@ async function fix(oldSha, newSha){
   await send('checks','hub','pass','pass', .9); N.checks.tint = null;
   await send('hub','pr','push · '+newSha,'info');
   N.pr.sub = 'head ' + newSha;
-  N.ci.busy = true; N.ci.tint = null; ripple(N.ci, C.cyan);   // new head, CI restarts
+  N.ci.busy = true; N.ci.tint = null; ripple(N.ci, C.cyan);   // new head, checks run again
   N.hub.busy = false; await sleep(.5);
   N.revA.tint = null;
 }
 async function merge(sha, hadFindings){
   phase('MERGE');
   if (hadFindings){ await send('hub','pr','findings comment','info'); }
-  gateSub('closed · waiting on CI', C.amber);
+  gateSub('closed · running local checks', C.amber);
   await send('hub','gate', 'PR · ' + sha, 'info');
   N.gate.busy = true; await sleep(1.3);
   N.ci.busy = false; N.ci.tint = C.green;

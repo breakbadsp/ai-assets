@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Usage: kaizen-checks.sh [--base REF] [--list | --all]
 # Maps the changed files to the checks that they need, and runs only those.
-# Run it locally and in CI: both read the same rules file, `.kaizen-checks`,
-# in the repository root.
+# Run it locally while you build; kaizen-merge.sh runs it again before a merge.
+# Both read the same rules file, `.kaizen-checks`, in the repository root.
 #
 # Rules file: tab-separated lines. A `*` in a glob also matches `/`.
 #   @all   <globs>                 a change here runs every check (blast radius)
@@ -32,7 +32,7 @@ if [[ -z "$base" ]]; then
   base="$(git symbolic-ref -q --short refs/remotes/origin/HEAD || true)"
   base="${base:-main}"
 fi
-mb="$(git merge-base "$base" HEAD)" || { printf 'No merge base with %s. In CI, fetch full history.\n' "$base" >&2; exit 2; }
+mb="$(git merge-base "$base" HEAD)" || { printf 'No merge base with %s. Fetch full history.\n' "$base" >&2; exit 2; }
 
 names=() globs=() cmds=() all_globs="" skip_globs=""
 while IFS=$'\t' read -r name g cmd; do
