@@ -28,8 +28,9 @@ Median run: 2.10M weighted tokens, 58 active minutes, 55 orchestrator calls.
 - The second reviewer rarely adds a result. In 48 paired rounds, 35 were clean, and reviewer B alone found something in 2. Two reviewers remain for `deep` only.
 - Round 2 is 35% of review starts and 16% of outcomes. It runs only when a fix has reach.
 - Size stopped carrying information: 64 of 88 retro rows were Major, because path rules raise the size. Depth is now a judgement of what a mistake costs.
-- The analyzer starts cold and waits on full checks. The analyzer and gate spent over 5 hours in `make check`. The context that wrote the code now fixes the findings, runs only the affected tests, and leaves full proof to CI.
-- The gate is mechanical, so it is a script. It stays a script and not one line, because `gh pr checks --watch --fail-fast` exits 0 for cancelled checks, and `master` in Triangulator has no branch protection.
+- The analyzer starts cold and waits on full checks. The analyzer and gate spent over 5 hours in `make check`. The context that wrote the code now fixes the findings, runs only the affected tests, and leaves full proof to the merge gate.
+- The gate is mechanical, so it is a script. It runs the checks on this machine at the exact head SHA, records the result on the PR, and merges only that SHA with `--match-head-commit`.
+- No GitHub CI. Hosted runners cost money (on 30 November 2026 an account billing limit stopped every run), and the checks already ran here. The gate refuses a dirty checkout, a different HEAD, or a PR head that moves during the checks, so the merged commit is the one that was checked.
 
 ## Proof over review
 
@@ -49,7 +50,7 @@ Per-PR updates keep the skills in step with the changes that KaizenFlow makes. C
 
 Gaps from the review of 2026-11-23. Each one needs a script or a rule before it can replace judgement.
 
-- Link models to code in CI: map each model to the globs of its covered code in `.kaizen-checks`, so a code change reruns the model.
+- Link models to code in the checks: map each model to the globs of its covered code in `.kaizen-checks`, so a code change reruns the model.
 - Keep the spec in the repository: invariants, models, and property tests next to the code, with the PR body linking to them. Add a check that fails when an invariant has no linked test or model.
 - Design for proof: one state type and a pure transition function, idempotent operations, and injected time. Consider `principle-make-operations-idempotent` and `principle-separate-before-serializing-shared-state` from pstack.
 - Mutation testing at `deep`: run a mutation tool on the changed lines through `.kaizen-checks`. A surviving mutant is a finding.
@@ -72,13 +73,13 @@ Deep modules with narrow interfaces make proof cheaper: a type that keeps its fi
 
 ## Selective checks
 
-`$HOME/ai/scripts/kaizen-checks.sh` is the one place that decides which checks a change needs. The builder, the fixer, and CI all call it, so the local result and the CI result agree. It reads `.kaizen-checks` in the repository root. Each check lists the globs that trigger it, and the dependents of its inputs belong in those globs: that is the blast radius.
+`$HOME/ai/scripts/kaizen-checks.sh` is the one place that decides which checks a change needs. The builder, the fixer, and the merge gate all call it, so every result comes from the same selection. It reads `.kaizen-checks` in the repository root. Each check lists the globs that trigger it, and the dependents of its inputs belong in those globs: that is the blast radius.
 
 - Safe by default. A changed file that no rule names runs every check. A rule file entry `@all` (build config, shared headers, the rules file itself) also runs every check. Only `@skip` globs, such as docs, run nothing.
-- Quality gate. `--all` runs every check. Use it as a scheduled or `--no-ci` run, so a wrong glob cannot hide a defect for long.
+- Quality gate. `--all` runs every check. Use it as a scheduled run or with `kaizen-merge.sh --all`, so a wrong glob cannot hide a defect for long.
 - Cost. Glob matching is the only logic, so the script needs no build graph. A glob that is too narrow is the failure mode: review the rules file as code.
 
-Use `--list` to see the selection without running it, and `--base REF` to change the comparison point. In CI, fetch full history and pass the base: see `.github/workflows/checks.yml`.
+Use `--list` to see the selection without running it, and `--base REF` to change the comparison point. The merge gate fetches the PR base and passes it as `--base`.
 
 
 ## Why KaizenFlow does not use `/ship`
