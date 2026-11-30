@@ -30,7 +30,7 @@ Median run: 2.10M weighted tokens, 58 active minutes, 55 orchestrator calls.
 - Size stopped carrying information: 64 of 88 retro rows were Major, because path rules raise the size. Depth is now a judgement of what a mistake costs.
 - The analyzer starts cold and waits on full checks. The analyzer and gate spent over 5 hours in `make check`. The context that wrote the code now fixes the findings, runs only the affected tests, and leaves full proof to the merge gate.
 - The gate is mechanical, so it is a script. It runs the checks on this machine at the exact head SHA, records the result on the PR, and merges only that SHA with `--match-head-commit`.
-- No GitHub CI. Hosted runners cost money (on 30 November 2026 an account billing limit stopped every run), and the checks already ran here. The gate refuses a dirty checkout, a different HEAD, or a PR head that moves during the checks, so the merged commit is the one that was checked.
+- No GitHub CI. Hosted runners cost money (on 30 November 2026 an account billing limit stopped every run), and the checks already ran here. The gate refuses a dirty checkout, a different HEAD, or a PR head that moves during the checks. When the base has moved past the branch point, it checks a local merge of the base into the head, as `actions/checkout` did for a pull request, and refuses to merge if the base moves again during the checks. So the checked tree is the tree that the merge produces.
 
 ## Proof over review
 

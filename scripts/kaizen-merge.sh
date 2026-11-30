@@ -31,30 +31,52 @@ read -r pr_head base state < <(gh pr view "$pr" --json headRefOid,baseRefName,st
 [[ "$state" == OPEN ]] || stop "PR $pr is $state."
 [[ "$pr_head" == "$sha" ]] || stop "PR $pr head is $pr_head, not $sha."
 
-# Compare with the PR base as GitHub has it now.
+# The PR base as GitHub has it now.
 url="$(gh repo view --json url -q .url).git"
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
-  fetch -q "$url" "refs/heads/$base" || stop "cannot fetch $base."
+fetch_base() {
+  git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+    fetch -q "$url" "refs/heads/$base" || stop "cannot fetch $base."
+  git rev-parse FETCH_HEAD
+}
+base_sha="$(fetch_base)"
 
-mode=() what='selected'
-if [[ -n "$all" ]]; then mode=(--all) what='all'; fi
-checks="$("$here/kaizen-checks.sh" --base FETCH_HEAD --list | paste -sd ' ' -)"
-[[ -n "$all" ]] && checks="$(grep -v '^[#@]' .kaizen-checks 2>/dev/null | cut -f1 | grep . | paste -sd ' ' -)"
+# Check what the merge will contain. When the base moved past the branch point,
+# that is a merge of the base into the head, made here in the same checkout so
+# that the ignored set-up files (dependencies, SDK paths) stay in place.
+orig="$(git symbolic-ref -q --short HEAD || echo "$sha")"
+restore() { git merge --abort 2>/dev/null || true; git checkout -q "$orig"; }
+tested="$sha" what="\`${sha:0:7}\`"
+if ! git merge-base --is-ancestor "$base_sha" "$sha"; then
+  trap restore EXIT
+  git checkout -q --detach "$sha"
+  git -c user.name=kaizen-merge -c user.email=kaizen-merge@localhost \
+    merge -q --no-ff --no-edit "$base_sha" >/dev/null 2>&1 ||
+    stop "PR $pr does not merge cleanly into $base. Update the branch."
+  tested="$(git rev-parse HEAD)"
+  what="\`${sha:0:7}\` merged with $base \`${base_sha:0:7}\`"
+fi
+
+mode=() scope='selected'
+if [[ -n "$all" ]]; then mode=(--all) scope='all'; fi
+checks="$("$here/kaizen-checks.sh" --base "$base_sha" --list | paste -sd ' ' -)"
+[[ -n "$all" ]] && checks="$(grep -v '^[#@]' .kaizen-checks | cut -f1 | grep . | paste -sd ' ' -)"
 log="$(mktemp -t kaizen-checks.XXXXXX)"
 start=$SECONDS
-if ! "$here/kaizen-checks.sh" --base FETCH_HEAD "${mode[@]}" >"$log" 2>&1; then
+if ! "$here/kaizen-checks.sh" --base "$base_sha" "${mode[@]}" >"$log" 2>&1; then
   tail -40 "$log" >&2
   stop "a check failed. Full log: $log"
 fi
 minutes=$(((SECONDS - start + 59) / 60))
 
 # A check must not change the tree that it proved.
-[[ "$(git rev-parse HEAD)" == "$sha" && -z "$(git status --porcelain)" ]] ||
+[[ "$(git rev-parse HEAD)" == "$tested" && -z "$(git status --porcelain)" ]] ||
   stop 'the checks changed the checkout.'
+if [[ "$tested" != "$sha" ]]; then restore; trap - EXIT; fi
+[[ "$(fetch_base)" == "$base_sha" ]] || stop "$base moved during the checks. Run the gate again."
 [[ "$(gh pr view "$pr" --json headRefOid -q .headRefOid)" == "$sha" ]] ||
   stop "PR $pr head moved during the checks."
 
-gh pr comment "$pr" --body "Local checks passed on \`$sha\` ($what: ${checks:-none needed}; $minutes min, \`kaizen-checks.sh\`)." >/dev/null
+gh pr comment "$pr" --body "Local checks passed on $what ($scope: ${checks:-none needed}; $minutes min, \`kaizen-checks.sh\`)." >/dev/null
 
 # Use a method the repository allows. Keep merge commits first where allowed.
 method="$(gh repo view --json mergeCommitAllowed,rebaseMergeAllowed,squashMergeAllowed -q \
