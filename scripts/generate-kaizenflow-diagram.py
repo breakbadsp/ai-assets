@@ -69,13 +69,13 @@ STAGES = [
         ]),
         ('standard', 'STANDARD · ONE REVIEWER', 'Get a fresh review', [
             'Start kaizen-reviewer with PR number, worktree path, and head SHA.',
-            'Give no opinion about the change. Prefer a model that did not write the code.',
+            'Give no opinion about the change. Use Neon (medium) if available, else opus, sonnet, or haiku. No Codex.',
             'The reviewer checks the spec and proof first. A proof gap is a major.',
             'A report for another head is void.',
         ]),
         ('deep', 'DEEP · PROOF FIRST', 'One reviewer and formal checks', [
             'One fresh reviewer checks the code and the formal checks.',
-            'Add a second reviewer, with a different model, only for a risk that no proof covers.',
+            'Add a second reviewer, on a different model from that list, only for a risk that no proof covers.',
             'Use for concurrency, stored or wire data, auth, secrets, migrations, state machines, or parsers.',
         ]),
     ]),

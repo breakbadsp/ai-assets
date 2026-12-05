@@ -24,7 +24,7 @@ Ask the user only what blocks the work, in one message. Write other assumptions 
 | --- | --- | --- | --- |
 | `quick` | A mistake is visible and cheap to undo: docs, comments, renames, mechanical edits. | The existing checks. | Read your own diff once. Start no agent. |
 | `standard` | The default. | A test for each criterion. Drive each changed user feature with the verification skill. | One fresh reviewer. |
-| `deep` | A mistake is costly or hidden: concurrency, stored or wire data, auth, secrets, migrations, state machines, parsers, or a design with an unknown. | `standard`, and the cheapest check that covers each invariant in all cases. See "Plan the proof". | One fresh reviewer. Add a second, with a different model, only for a risk that no proof covers. |
+| `deep` | A mistake is costly or hidden: concurrency, stored or wire data, auth, secrets, migrations, state machines, parsers, or a design with an unknown. | `standard`, and the cheapest check that covers each invariant in all cases. See "Plan the proof". | One fresh reviewer. Add a second, on a different model from the same list, only for a risk that no proof covers. |
 
 Judge by what a mistake costs, not by line count or path. A depth that the user names is the minimum. In doubt, go one level deeper.
 
@@ -82,7 +82,7 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
 
 ## 3. Review
 
-Start `kaizen-reviewer` with the PR number, worktree path, and head SHA. Give it no opinion about the change. Prefer a model that did not write the code. A report for another head SHA is void.
+Start `kaizen-reviewer` with the PR number, worktree path, and head SHA. Give it no opinion about the change. Do not use Codex. Run the reviewer on Neon at medium effort if available. Otherwise use opus, sonnet, or haiku, and prefer one that did not write the code. A report for another head SHA is void.
 
 The reviewer checks the spec and the proof first: a missing criterion, an invariant with no proof, or a proof that cannot fail. A gap in the proof is a `major`, even when the code looks right.
 
