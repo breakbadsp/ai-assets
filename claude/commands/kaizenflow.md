@@ -28,6 +28,16 @@ Ask the user only what blocks the work, in one message. Write other assumptions 
 
 Judge by what a mistake costs, not by line count or path. A depth that the user names is the minimum. In doubt, go one level deeper.
 
+### Simple change
+
+A simple change cannot change the behavior of code that runs. Its blast radius is a document, a comment, or rule text, or a change that `.kaizen-checks` maps to no check or to one fast check. A change to a gate, a merge script, a test, a check, security code, or a sensitive path in a project `AGENTS.md` is never simple.
+
+For a simple change:
+
+- Depth: `quick`, unless the table in this section requires more. Start no agent.
+- Basic checks: the checks that `kaizen-checks.sh` selects (none, when it selects none), `git diff --check`, and a parse check of each changed config or frontmatter file. Run no full test suite.
+- Expedite: open the PR, run `kaizen-merge.sh` when the basic checks pass, and do not wait for remote CI or a second round. The hard limits still apply.
+
 Before you plan new code, use `principle-subtract-before-you-add` to inspect existing parts and callers. Decide what to remove or reuse.
 
 Before code, write the spec at the top of the PR body:
