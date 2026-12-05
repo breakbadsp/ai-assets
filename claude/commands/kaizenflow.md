@@ -9,6 +9,13 @@ Use judgement. Only "Hard limits" are rules. Every other line is a default. Chan
 
 ## 1. Specify
 
+Do this first, before design or code, for every task: a question, requirement, feature, or bug.
+
+- Apply `FiveCsReview`. Settle each gap it finds, or ask the user about it. Record the gaps and how each was settled.
+- Apply `no-parts-is-best-parts` to each design decision. For each added part, record what fails without it and the smaller option that you considered. Omit a part whose requirement still holds without it.
+
+The PR body records both results.
+
 Spend effort here and in proof, not in review. A defect that a proof catches costs one test run. A defect that a reviewer must find costs a full read.
 
 Ask the user only what blocks the work, in one message. Write other assumptions in the PR body. Then state the depth and the reason in one line.
@@ -112,9 +119,7 @@ Each call reads the full context again, so the cost of this session is calls tim
 
 Ask the question. Read the skill in `$HOME/ai/skills/` only when the question does not settle the matter.
 
-- Does this need to exist? Would the requirement still hold without it? (`no-parts-is-best-parts`)
 - What is the smallest diff? (`principle-laziness-protocol`)
-- Is the requirement testable? Which gap changes the result? (`FiveCsReview`)
 - Did the test fail before the change, for the intended reason? (`tdd`)
 - Could the bug hide in an order of events or an input that no test lists? Can a model or a verifier check all of them? (`create-formal-verification-skill`, `statechart`)
 - Does a verification skill or formal check describe the code that I changed? Is it still true? (`maintain-verification-skill`, `maintain-formal-verification-skill`)

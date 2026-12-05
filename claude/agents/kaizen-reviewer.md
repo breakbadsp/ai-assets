@@ -22,6 +22,7 @@ Read `gh pr view <PR> --json title,body` and `gh pr diff <PR>`. Read the spec an
 - What happens on failure, empty or maximum input, restart, and concurrent access?
 - Did a removal leave dead code or stale tests behind?
 - Does it break a rule in the repository `AGENTS.md`? For C++, use the `cpp-checklist` skill.
+- Does the PR body record both checks: the `FiveCsReview` gaps and how each was settled, and for each added part, what fails without it and the smaller option? A missing record is a `major`, a gap in the spec. An added part with no stated need and a concrete cost (a likely defect or a failure risk) is a finding, at the severity that the rules below give it. A preference for fewer parts alone is not a finding.
 
 Rules:
 

@@ -1,6 +1,6 @@
 ---
 name: no-parts-is-best-parts
-description: Apply during LoomFlow design, coding, and review when adding a product feature or component. Require a clear need and benefit before adding complexity.
+description: Apply to every question, requirement, feature, bug, and design decision. Add a part only when it is necessary, and require a clear need and benefit before adding complexity.
 disable-model-invocation: true
 ---
 
@@ -35,7 +35,7 @@ operation, and maintenance.
 - Check each addition against the agreed requirement and its claimed benefit.
 - Ask whether omission or a simpler existing part gives the same result.
 - Raise a finding when an unnecessary part has a concrete cost or failure risk.
-  State the part, the impact, and the simpler option. Use LoomFlow's existing
+  State the part, the impact, and the simpler option. Use KaizenFlow's existing
   severity rules. Do not block a change on a preference for fewer parts alone.
 - If the need or benefit is uncertain, state what evidence is missing. Do not
   present an assumption as proof or silently discard an agreed requirement.
