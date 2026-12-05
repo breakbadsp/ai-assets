@@ -21,6 +21,7 @@ test "$count" -gt 0
 test "$(readlink -- "$HOME/.claude/commands/kaizenflow.md")" = "$tmp/ai/claude/commands/kaizenflow.md"
 test "$(readlink -- "$HOME/.claude/agents/kaizen-reviewer.md")" = "$tmp/ai/claude/agents/kaizen-reviewer.md"
 test "$(readlink -- "$HOME/.claude/commands/samwise.md")" = "$tmp/ai/claude/commands/samwise.md"
+test "$(readlink -- "$HOME/.claude/commands/prose-audit.md")" = "$tmp/ai/claude/commands/prose-audit.md"
 test "$(readlink -- "$HOME/.claude/agents/samwise.md")" = "$tmp/ai/claude/agents/samwise.md"
 test "$(readlink -- "$HOME/.agents/skills/samwise-gardening")" = "$tmp/ai/skills/samwise-gardening"
 test "$(readlink -- "$HOME/.claude/skills/samwise-gardening")" = "$tmp/ai/skills/samwise-gardening"
