@@ -97,3 +97,7 @@ do the work.
 - `unslop`: cutting AI-style wording from prose you write.
 - `FiveCsReview`: every question, requirement, feature, bug, and design decision, before design.
 - `no-parts-is-best-parts`: every question, requirement, feature, bug, and design decision; add a part only when it is necessary.
+
+## Samwise
+
+`samwise-gardening` is the codebase gardener. Read it when the owner asks for one gardening pass, or when you run `/samwise`. It is manual-only. The pass reads `correct`, `no-comments`, `no-prose`, `poteto-mode`, `create-verification-skill`, and `create-formal-verification-skill`. Do not merge a pull request that the pass opens. The owner approves every merge.

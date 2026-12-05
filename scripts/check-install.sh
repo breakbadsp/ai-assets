@@ -20,4 +20,9 @@ test "$count" -gt 0
 "$tmp/ai/install.sh" >/dev/null
 test "$(readlink -- "$HOME/.claude/commands/kaizenflow.md")" = "$tmp/ai/claude/commands/kaizenflow.md"
 test "$(readlink -- "$HOME/.claude/agents/kaizen-reviewer.md")" = "$tmp/ai/claude/agents/kaizen-reviewer.md"
+test "$(readlink -- "$HOME/.claude/commands/samwise.md")" = "$tmp/ai/claude/commands/samwise.md"
+test "$(readlink -- "$HOME/.claude/agents/samwise.md")" = "$tmp/ai/claude/agents/samwise.md"
+test "$(readlink -- "$HOME/.agents/skills/samwise-gardening")" = "$tmp/ai/skills/samwise-gardening"
+test "$(readlink -- "$HOME/.claude/skills/samwise-gardening")" = "$tmp/ai/skills/samwise-gardening"
+test "$(readlink -- "$HOME/.agents/skills/poteto-mode")" = "$tmp/ai/skills/poteto-mode"
 printf 'Installer check passed: %s Claude links.\n' "$count"

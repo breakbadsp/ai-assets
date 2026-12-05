@@ -12,6 +12,7 @@ Shared instructions and language conventions for AI coding tools.
   one skill for each step: tests, profiling, removing work, memory, I/O, CPU,
   data layout, and false sharing.
 - `docs/kaizenflow.md`, `claude/commands/kaizenflow.md`, and `claude/agents/kaizen-reviewer.md` contain the KaizenFlow workflow and reviewer prompts. `scripts/flow-cost.py` measures the cost of KaizenFlow runs.
+- `skills/samwise-gardening`, `claude/agents/samwise.md`, and `claude/commands/samwise.md` are the codebase gardener. `templates/github/samwise.yml` is a copyable GitHub Actions workflow. It is not active in this repository.
 - `install.sh`: links these assets into the locations agents discover.
 
 ## Restore or install
@@ -54,10 +55,19 @@ skill and fixed model requirements. Visual parity is a standalone skill.
 `statechart`, and `tdd` come from
 [open-pstack](https://github.com/ericlitman/open-pstack/tree/faf5121/plugins/pstack/skills)
 commit `faf5121`, which tracks Poteto's pstack for Claude Code. The local
-changes add `disable-model-invocation`, remove links to `poteto-mode`, which
-this repository does not include, and add the technique decision tables in
+changes add `disable-model-invocation`, remove links to skills this repository
+does not include, and add the technique decision tables in
 `create-formal-verification-skill/references/techniques.md`. The `statechart` scripts download TLC 1.7.4
 (pinned by checksum) and Java through `mise` on the first run.
+
+`correct`, `no-comments`, `no-prose`, and `poteto-mode` come from
+[Poteto's pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack),
+at commit `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`. Each skill records its
+source and includes the upstream MIT license. `correct` and `no-prose` keep
+the upstream instructions and add provenance frontmatter. `no-comments` and
+`poteto-mode` drop links to skills and tools this repository does not include.
+`poteto-mode` keeps the eval playbook that `no-prose` runs. `samwise-gardening`
+is local. It runs one gardening pass and calls these skills.
 
 To copy the three adapted skills into a project, run:
 

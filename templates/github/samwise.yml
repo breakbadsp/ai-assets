@@ -1,0 +1,41 @@
+# Copy this file to `.github/workflows/samwise.yml` in the repository you
+# want to garden. This file is a template. It is not an active workflow here.
+#
+# Secret: ANTHROPIC_API_KEY
+# Create it on the target repository under
+# Settings, Secrets and variables, Actions.
+# The value is a Claude API key. Claude Code uses it to run `/samwise` on
+# the pull request diff. The workflow passes the secret only to that step.
+#
+# Installing this workflow is the owner's yes for one pass on each pull
+# request. The job reports on the diff. It does not merge.
+
+name: samwise
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  samwise:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the pull request
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install samwise
+        run: |
+          git clone --depth 1 https://github.com/breakbadsp/ai-assets.git "$HOME/ai"
+          "$HOME/ai/install.sh"
+
+      - name: Run one samwise pass on the pull request diff
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude -p "/samwise ${{ github.event.pull_request.html_url }}"
