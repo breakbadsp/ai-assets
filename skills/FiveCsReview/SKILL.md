@@ -1,6 +1,6 @@
 ---
 name: FiveCsReview
-description: "Solidify requirements before design. Check that they are complete, correct, concise, clear, and concrete."
+description: "Apply to every question, requirement, feature, and bug before design. Check that each one is complete, correct, concise, clear, and concrete."
 disable-model-invocation: true
 ---
 

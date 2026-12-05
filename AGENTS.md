@@ -95,3 +95,5 @@ do the work.
 - `statechart`: checking a TLA+ model of states and showing a bug as a path.
 - `tdd`: a bug or a requirement with a cheap test target; write the failing test first.
 - `unslop`: cutting AI-style wording from prose you write.
+- `FiveCsReview`: every question, requirement, feature, bug, and design decision, before design.
+- `no-parts-is-best-parts`: every question, requirement, feature, bug, and design decision; add a part only when it is necessary.
