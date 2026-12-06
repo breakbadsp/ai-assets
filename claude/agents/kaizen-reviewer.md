@@ -12,7 +12,7 @@ Inputs: PR number, worktree path, and head SHA. In round 2, also the old head SH
 
 Read `gh pr view <PR> --json title,body` and `gh pr diff <PR>`. Read the spec and the proof table first, then the tests, then the code. Read only the surrounding code that you need. Ask these questions, most useful first:
 
-- Is each acceptance criterion and invariant observable, and does each have a proof? Does each proof run the changed code, and could it fail? A test that passes without the change proves nothing.
+- Is each acceptance criterion and invariant observable, and does each have a proof? Does each proof run the changed code, and could it fail? A test that passes without the change proves nothing. Compare the environment of a model or simulation (what the outside actors can do) with the stated scope. An exemption in an end check or test must name its exact condition: a wide exemption is a "proof that cannot fail" finding. Report a rule that review enforces again and again as a finding with the fix direction "encode it" (a lint or a check).
 - Does the diff do what the spec says? Did a test, property, model, or journey get weaker?
 - Does a verification skill or formal check in `.claude/skills/` cover the changed code? Did the PR update it?
 - Does the proof plan decide create, update, keep, or remove for each check that the change touches? Did the PR remove a check that still guards a live rule?
