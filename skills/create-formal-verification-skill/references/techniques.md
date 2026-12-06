@@ -44,7 +44,7 @@ Use the cheapest technique that covers the risk in all cases that matter. Start 
 | Algorithm with a deep correctness claim | Wrong in rare cases | 5 | 10 or 14 |
 | UI layout, docs, configuration, one-off script | Visible and cheap to fix | Existing tests or a verification journey | None |
 
-A model (10) checks the design, not the code. Link it to the code: turn each counterexample into a test, put each invariant in the code as 3 or 5, and run the model in CI when its covered code changes.
+A model (10) checks the design, not the code. Link it to the code: turn each counterexample into a test, put each invariant in the code as 3 or 5, and run the model in CI when its covered code changes. A model proves only what its environment allows: add cover (reachability) checks for the key race states so that a pass is not vacuous, for example a fill and then an acknowledgment for the same request.
 
 ## Value against cost
 

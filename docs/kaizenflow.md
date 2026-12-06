@@ -53,7 +53,7 @@ Gaps from the review of 2026-11-23. Each one needs a script or a rule before it 
 - Link models to code in the checks: map each model to the globs of its covered code in `.kaizen-checks`, so a code change reruns the model.
 - Keep the spec in the repository: invariants, models, and property tests next to the code, with the PR body linking to them. Add a check that fails when an invariant has no linked test or model.
 - Design for proof: one state type and a pure transition function, idempotent operations, and injected time. Consider `principle-make-operations-idempotent` and `principle-separate-before-serializing-shared-state` from pstack.
-- Mutation testing at `deep`: run a mutation tool on the changed lines through `.kaizen-checks`. A surviving mutant is a finding.
+- Mutation testing at `deep`: run a mutation tool on the changed lines through `.kaizen-checks`. A surviving mutant is a finding. The OMS project trials `cargo-mutants` on demand on changed lines. Its results decide if it goes into `.kaizen-checks`.
 - Measure the formal choice: add `formal` and `escaped` columns to the retro TSV with a header migration, and report them in `scripts/flow-cost.py`.
 - At `standard`, name in one line the existing invariants that the change touches.
 
