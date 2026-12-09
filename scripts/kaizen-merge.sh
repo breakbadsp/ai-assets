@@ -1,21 +1,100 @@
 #!/usr/bin/env bash
-# Usage: kaizen-merge.sh <PR> <head SHA> [--all]
+# Usage: kaizen-merge.sh <PR> <head SHA> [--all] [--log "<fields>"] [--cleanup]
 # Runs the checks on this machine at exactly <head SHA>, records the result on
 # the PR, then merges exactly <head SHA>. GitHub CI is not used: it costs money.
 #
 # Run it from a clean checkout of the PR repository with <head SHA> checked
 # out, and with the tools the checks need (dependencies, SDKs) set up. The
 # checks are the ones `kaizen-checks.sh` selects; `--all` runs every check.
+#
+# --log "<depth>|<reviewers>|<rounds>|<blockers>|<majors>|<lesson>"
+#   After the merge, append one row to
+#   ${XDG_STATE_HOME:-$HOME/.local/state}/kaizenflow/<owner>-<repo>.tsv.
+#   A bad value is refused before the merge.
+# --cleanup
+#   After the merge, remove this linked worktree and its build directory
+#   /var/tmp/*-build/<worktree name>, only when the branch is the merged head
+#   and the tree is clean. A failed condition skips the cleanup.
+#
+# Source this file to call the functions alone (the tests do this).
 set -euo pipefail
 
-usage='usage: kaizen-merge.sh <PR> <head SHA> [--all]'
+usage='usage: kaizen-merge.sh <PR> <head SHA> [--all] [--log "<fields>"] [--cleanup]'
+
+# Check the --log fields. Print the error and return 1 for a bad value.
+validate_log() {
+  local depth reviewers rounds blockers majors lesson extra
+  IFS='|' read -r depth reviewers rounds blockers majors lesson extra <<<"$1"
+  [[ -n "$extra" ]] && lesson="$lesson|$extra"
+  case "$depth" in quick | standard | deep) ;; *)
+    printf -- '--log: depth must be quick, standard, or deep, not "%s".\n' "$depth" >&2; return 1 ;;
+  esac
+  local name value
+  for name in rounds blockers majors; do
+    value="${!name}"
+    [[ "$value" =~ ^[0-9]+$ ]] || {
+      printf -- '--log: %s must be an integer, not "%s".\n' "$name" "$value" >&2; return 1; }
+  done
+  [[ -n "$reviewers" && -n "$lesson" ]] || {
+    printf -- '--log: reviewers and lesson must not be empty (use - for none).\n' >&2; return 1; }
+  [[ "$1" != *[$'\t\n\r']* ]] || {
+    printf -- '--log: no tab or line break is allowed.\n' >&2; return 1; }
+}
+
+# Append one row to the log file. Args: file, date, task, fields. Writes the header first.
+write_log_row() {
+  local file="$1" date="$2" task="$3" depth reviewers rounds blockers majors lesson
+  IFS='|' read -r depth reviewers rounds blockers majors lesson <<<"$4"
+  mkdir -p "$(dirname "$file")"
+  [[ -s "$file" ]] || printf 'date\ttask_or_pr\tdepth\treviewers\trounds\tblockers\tmajors\toutcome\tlesson\n' >"$file"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\tmerged\t%s\n' \
+    "$date" "$task" "$depth" "$reviewers" "$rounds" "$blockers" "$majors" "$lesson" >>"$file"
+}
+
+# Remove the linked worktree of the merged branch and its build directory.
+# Args: merged head SHA, merged branch name. Run it inside the worktree.
+cleanup_worktree() {
+  local sha="$1" branch="$2" top common main name dir
+  top="$(git rev-parse --show-toplevel)"
+  common="$(cd "$(git rev-parse --git-common-dir)" && pwd -P)"
+  main="$(dirname "$common")"
+  [[ "$common" == "$(cd "$(git rev-parse --git-dir)" && pwd -P)" ]] &&
+    { printf 'Cleanup skipped: this is the main checkout.\n'; return 0; }
+  [[ "$top" != "$main" && "$(basename "$common")" == .git ]] ||
+    { printf 'Cleanup skipped: this is not a linked worktree of a normal repository.\n'; return 0; }
+  [[ "$(git symbolic-ref -q --short HEAD || true)" == "$branch" && "$(git rev-parse HEAD)" == "$sha" ]] ||
+    { printf 'Cleanup skipped: the checkout is not the merged branch head.\n'; return 0; }
+  [[ -z "$(git status --porcelain)" ]] ||
+    { printf 'Cleanup skipped: the worktree has changes or untracked files.\n'; return 0; }
+  name="$(basename "$top")"
+  cd "$main"
+  if git worktree remove "$top"; then
+    printf 'Removed %s\n' "$top"
+  else
+    printf 'Cleanup skipped: git did not remove %s.\n' "$top"; return 0
+  fi
+  for dir in /var/tmp/*-build/"$name"; do
+    if [[ -d "$dir" && ! -L "$dir" ]]; then rm -rf -- "$dir" && printf 'Removed %s\n' "$dir"; fi
+  done
+}
+
+# When sourced, stop here: only the functions are wanted.
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || return 0
+
 pr="${1:?$usage}"
 sha="${2:?$usage}"
-all="${3:-}"
-if [[ -n "$all" && "$all" != --all ]] || (($# > 3)); then
-  printf '%s\n' "$usage" >&2
-  exit 2
-fi
+shift 2
+all='' log_spec='' cleanup=''
+while (($#)); do
+  case "$1" in
+    --all) all=--all ;;
+    --cleanup) cleanup=1 ;;
+    --log) (($# > 1)) || { printf '%s\n' "$usage" >&2; exit 2; }; log_spec="$2"; shift ;;
+    *) printf '%s\n' "$usage" >&2; exit 2 ;;
+  esac
+  shift
+done
+if [[ -n "$log_spec" ]]; then validate_log "$log_spec" || exit 2; fi
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$(git rev-parse --show-toplevel)"
 
@@ -26,8 +105,8 @@ sha="$(git rev-parse --verify "$sha^{commit}")" || stop "unknown commit $2."
 [[ "$(git rev-parse HEAD)" == "$sha" ]] || stop "check out $sha first (HEAD is $(git rev-parse --short HEAD))."
 [[ -z "$(git status --porcelain)" ]] || stop 'the working tree has changes or untracked files.'
 
-read -r pr_head base state < <(gh pr view "$pr" --json headRefOid,baseRefName,state \
-  -q '"\(.headRefOid) \(.baseRefName) \(.state)"')
+read -r pr_head base state branch < <(gh pr view "$pr" --json headRefOid,baseRefName,state,headRefName \
+  -q '"\(.headRefOid) \(.baseRefName) \(.state) \(.headRefName)"')
 [[ "$state" == OPEN ]] || stop "PR $pr is $state."
 [[ "$pr_head" == "$sha" ]] || stop "PR $pr head is $pr_head, not $sha."
 
@@ -86,3 +165,13 @@ method="$(gh repo view --json mergeCommitAllowed,rebaseMergeAllowed,squashMergeA
 gh pr merge "$pr" "$method" --match-head-commit "$sha"
 rm -f "$log"
 printf 'Merged PR %s at head %s.\n' "$pr" "$sha"
+
+# The merge is done. A failure below only prints a warning.
+if [[ -n "$log_spec" ]]; then
+  repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)" &&
+    title="$(gh pr view "$pr" --json title -q .title)" &&
+    write_log_row "${XDG_STATE_HOME:-$HOME/.local/state}/kaizenflow/${repo//\//-}.tsv" \
+      "$(date +%F)" "#$pr $title" "$log_spec" ||
+    printf 'Warning: the log row was not written.\n' >&2
+fi
+if [[ -n "$cleanup" ]]; then cleanup_worktree "$sha" "$branch" || printf 'Warning: cleanup failed.\n' >&2; fi
