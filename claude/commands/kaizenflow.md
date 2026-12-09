@@ -101,9 +101,9 @@ Fix in the context that wrote the code: this session, or the same builder. For a
 3. If the base moved and changed code that this PR depends on, update the branch.
 4. Run this in the background and wait once. Do not poll.
 
-       $HOME/ai/scripts/kaizen-merge.sh <PR> <head SHA>
+       $HOME/ai/scripts/kaizen-merge.sh <PR> <head SHA> --log "<depth>|<reviewers>|<rounds>|<blockers>|<majors>|<lesson>" --cleanup
 
-   Run it in a clean checkout of the head SHA, with the tools the checks need. It runs the selected checks on this machine, posts the result on the PR, and merges only that SHA. Do not add GitHub Actions or any other paid CI. Add `--all` to run every check, as the quality gate for a change to shared build or check files. The gate needs a `.kaizen-checks` file; add one to a repository that has none.
+   Run it in a clean checkout of the head SHA, with the tools the checks need. It runs the selected checks on this machine, posts the result on the PR, and merges only that SHA. Do not add GitHub Actions or any other paid CI. `--log` takes the fields of the "Finish" row (the values are checked before the merge) and the script writes the row after the merge. `--cleanup` removes the linked worktree and its `/var/tmp/*-build/<worktree name>` directory after the merge, only when the tree is clean and its branch is the merged head. Add `--all` to run every check, as the quality gate for a change to shared build or check files. The gate needs a `.kaizen-checks` file; add one to a repository that has none.
 
 ## Hard limits
 
@@ -144,6 +144,6 @@ Ask the question. Read the skill in `$HOME/ai/skills/` only when the question do
 
 ## Finish
 
-On every exit, also a stop, append one row to `${XDG_STATE_HOME:-$HOME/.local/state}/kaizenflow/<owner>-<repo>.tsv`. A new file starts with the header row. Tab-separated columns: `date`, `task_or_pr`, `depth`, `reviewers`, `rounds`, `blockers`, `majors`, `outcome`, `lesson`. `lesson`: one step or rule to remove or change next time, or `-`.
+On a merge, `kaizen-merge.sh --log` writes the row. On every other exit, also a stop, append one row by hand to `${XDG_STATE_HOME:-$HOME/.local/state}/kaizenflow/<owner>-<repo>.tsv`. A new file starts with the header row. Tab-separated columns: `date`, `task_or_pr`, `depth`, `reviewers`, `rounds`, `blockers`, `majors`, `outcome`, `lesson`. `lesson`: one step or rule to remove or change next time, or `-`.
 
 Final report, at most five lines: PR URL, depth and reason, proofs that ran, rounds, findings and outcomes, and the merge SHA or the open issues. Name any commits that had no review.
