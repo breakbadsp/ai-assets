@@ -47,15 +47,15 @@ STAGES = [
             'deep: write “x over y, and why” in the PR body. Measure the deciding fact if cheap.',
         ]),
         ('author', 'THIS SESSION', 'Build the change', [
-            'Build here. Use one fresh builder only if the work will clearly fill this context.',
-            'Builder inputs: goal, worktree, branch. Return: PR URL, head SHA, proof.',
-            'Keep the same builder for fixes.',
+            'Build in the target workspace. Delegate to one fresh builder only if the work will clearly fill this context.',
+            'One builder per PR; never reuse for a second PR. Keep the same builder for fixes only before compaction.',
+            'Match model to depth: sonnet or haiku for quick, merges, and plumbing; opus for deep design and hard logic.',
         ]),
         ('proof', 'PROOF AND PR', 'Prove, then push', [
             'Drive changed features with verify-<app>. Run formal checks on verified code.',
             'Update the feature map, model, and sync commit in the same PR.',
             'No skill and more such changes ahead: create one in a separate PR first.',
-            'Push once, when all code is written: local targeted tests until then.',
+            'Push once: local targeted tests while iterating; defer slow on-demand checks (mutants, long sweeps) until code is ready.',
             'Run $HOME/ai/scripts/kaizen-checks.sh before the push. No GitHub CI.',
             'Open the PR with gh pr create. Do not start /ship or /steward.',
             'PR body: spec, proof table, and the safety fact.',
@@ -79,9 +79,10 @@ STAGES = [
             'Use for concurrency, stored or wire data, auth, secrets, migrations, state machines, or parsers.',
         ]),
     ]),
-    ('FIX', 'Check findings in the code. Keep the author context.', [
-        ('fix', 'AUTHOR OR SAME BUILDER', 'Fix or rebut', [
+    ('FIX', 'Check findings in the code. Keep the author context while uncompacted.', [
+        ('fix', 'AUTHOR OR FRESH FIXER', 'Fix or rebut', [
             'Check each blocker and major. Fix minimally, or rebut with evidence.',
+            'If the builder compacted, start a fresh fixer with the worktree, diff, and findings.',
             'First add a test, journey, or property that fails without the fix. Rerun kaizen-checks.sh.',
             'For an existing PR, this session fixes.',
         ]),
@@ -157,8 +158,10 @@ SIDEBAR = [
         'major: likely defect, changed behavior with no proof, a proof that cannot fail, or a weakened check.',
         'Skip style, naming, speculation, and untouched code.',
     ]),
-    ('CONTEXT BUDGET', 'Reduce calls and handoffs', [
-        'Batch independent commands. Find first, then read only the needed function. Limit output.',
+    ('CONTEXT BUDGET', 'Reduce calls, context, and handoffs', [
+        'Run in the target repo workspace. Use Read, Edit, and Grep instead of shell cat, sed, or inline scripts.',
+        'Batch independent commands. Find first, then read only the needed function. Limit shell output.',
+        'Never reuse a builder across PRs. Reset the coordinator across a series of PRs; do not continue a compacted builder.',
         'Keep screenshots and browser snapshots out of this context. Delegate UI proof; return short facts.',
         'Do not repeat reports. Pass them on or act on them.',
         'Use skill questions as nudges. Read the skill only when the question does not settle the matter.',

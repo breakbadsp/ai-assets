@@ -31,6 +31,11 @@ Median run: 2.10M weighted tokens, 58 active minutes, 55 orchestrator calls.
 - The analyzer starts cold and waits on full checks. The analyzer and gate spent over 5 hours in `make check`. The context that wrote the code now fixes the findings, runs only the affected tests, and leaves full proof to the merge gate.
 - The gate is mechanical, so it is a script. It runs the checks on this machine at the exact head SHA, records the result on the PR, and merges only that SHA with `--match-head-commit`.
 - No GitHub CI. Hosted runners cost money (on 30 November 2026 an account billing limit stopped every run), and the checks already ran here. The gate refuses a dirty checkout, a different HEAD, or a PR head that moves during the checks. When the base has moved past the branch point, it checks a local merge of the base into the head, as `actions/checkout` did for a pull request, and refuses to merge if the base moves again during the checks. So the checked tree is the tree that the merge produces.
+- Multi-PR session profile (OMS, 2026-12-03 to 2026-12-10): one coordinator session plus 33 subagents processed 784.4M tokens (125.9M weighted tokens, 4,140 API calls, 21 compactions, peak context 369K). Four drivers caused most of the waste:
+  - One reused builder stayed alive across multiple PRs and 12 compactions (386.7M tokens, 49% of the total); single-PR builders that kept running across compactions hit 74M to 88M tokens each; the coordinator reached 365K context and ran 48% of its calls at or above 200K. Now a builder owns one PR, stops after compaction (a fresh fixer takes over if needed), and a coordinator resets across a series of PRs.
+  - Driving `oms` from a `fixsim` workspace pushed subagents to shell `cat`, `sed`, and inline `python3` scripts (3,452 `Bash` calls vs 36 `Read` and 16 `Edit`, dumping 11.7M characters of stdout). Sessions now run in the target repository's workspace and use native file tools (`Read`, `Edit`, `Grep`).
+  - 97.5% of API calls ran on Opus, including coordination, merges, and small mechanical PRs. Build now matches model weight to task depth.
+  - Slow on-demand checks (`cargo-mutants` 216 calls, TLC 115 calls) ran repeatedly inside high-context build loops. Build now defers slow on-demand checks until the code and targeted tests are complete.
 
 ## Proof over review
 
@@ -98,7 +103,7 @@ Do not turn on Claude Approvals, auto-merge, or repository-wide PR Steward for K
 The expected gain is a target, not a result: at least 40% fewer weighted tokens per median run, with no rise in defects after merge.
 
 1. Run KaizenFlow on about 10 real changes. Include at least 2 at `deep`, with one formal check.
-2. Run `python3 scripts/flow-cost.py --since <trial start>` and compare the median with the baseline above.
+2. Run `python3 scripts/flow-cost.py --since <trial start>` and compare the median with the baseline above. Add `--detail` to inspect per-session weighted tokens, peak context, compactions, and the heaviest subagent.
 3. Read the `lesson` column. Apply one subtraction.
 
 To test `kaizen-checks.sh`, change one file per rule in a scratch clone and run `$HOME/ai/scripts/kaizen-checks.sh --base main --list`. Check a mapped file, a skipped file, a shared file, and an unmapped file.
