@@ -47,15 +47,15 @@ STAGES = [
             'deep: write “x over y, and why” in the PR body. Measure the deciding fact if cheap.',
         ]),
         ('author', 'THIS SESSION', 'Build the change', [
-            'Build in the target workspace. Delegate only by context isolation (large PRs or reviews), never by org-chart roles.',
+            'Build in the target workspace. Give each builder its worktree CWD (or absolute paths) for native Read/Edit/Grep.',
             'One builder per PR; never reuse for a second PR. Keep the same builder for fixes only before compaction.',
-            'Match model to depth: sonnet or haiku for quick and plumbing; opus for deep design and hard logic. Commit checkpoints.',
+            'Follow owner model rules for code; use a lighter model for coordination and quick docs. Commit checkpoints.',
         ]),
         ('proof', 'PROOF AND PR', 'Prove, then push', [
             'Drive changed features with verify-<app>. Run formal checks on verified code.',
             'Update the feature map, model, and sync commit in the same PR.',
             'No skill and more such changes ahead: create one in a separate PR first.',
-            'Push once: local targeted tests while iterating; defer slow on-demand checks (mutants, long sweeps) until code is ready.',
+            'Push once: local targeted tests while iterating; run slow checks (mutants, sweeps) once synchronously in the low-context coordinator.',
             'Run $HOME/ai/scripts/kaizen-checks.sh before the push. No GitHub CI.',
             'Open the PR with gh pr create. Do not start /ship or /steward.',
             'PR body: spec, proof table, and the safety fact.',
