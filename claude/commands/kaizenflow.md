@@ -69,9 +69,10 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
   - is deterministic: inject time, randomness, and the network;
   - turns each counterexample from a model into a test, and each invariant into an assertion or property test in the code.
 - At `deep`, write "x over y, and why" in the PR body first. If one fact decides the design and a cheap throwaway measurement exists, measure it.
-- Build in this session. Delegate to one fresh builder only when the work will clearly fill this context. Give it the goal, worktree, and branch. Ask it to return the PR URL, head SHA, and proof in a few lines. Keep the same builder for fixes.
+- Build in this session, in the target repository's workspace. Delegate to one fresh builder only when the work will clearly fill this context. Give it the goal, worktree, and branch. Ask it to return the PR URL, head SHA, and proof in a few lines. Use one builder for one PR: never reuse a builder for a second PR. Keep the same builder for fixes only while its context has not compacted.
+- Match the model to the depth and task. Use a lighter model (sonnet or haiku) for `quick` changes, merges, coordination, and mechanical wiring. Reserve opus for `deep` design, hard invariants, and difficult core logic.
 - Verify with `$HOME/ai/scripts/kaizen-checks.sh`. It maps the changed files and their blast radius to the checks in `.kaizen-checks`, and runs only those. Run it before the first push. There is no GitHub CI, because it costs money: every check runs on this machine. `kaizen-merge.sh` runs the same script again on the exact head before it merges. If the repository has no `.kaizen-checks`, run its full check once before the first push.
-- Push once, when all code is written. Each push to an open PR needs a fresh review, and the merge gate runs the checks again on the new head. While you build, commit locally and run only the targeted tests. For a large change or a rewrite, push for backup only to a branch with no PR. Open the PR with `gh pr create` when the code is complete and `kaizen-checks.sh` passes.
+- Push once, when all code is written. Each push to an open PR needs a fresh review, and the merge gate runs the checks again on the new head. While you build, commit locally and run only targeted unit or property tests, with quiet or truncated output. Defer slow on-demand checks (mutation tests, long simulations, full model sweeps) until the code and targeted tests are complete; run them once before the push, and again after review fixes only when the fix affects them. For a large change or a rewrite, push for backup only to a branch with no PR. Open the PR with `gh pr create` when the code is complete and `kaizen-checks.sh` passes.
 - Do not start `/ship` or `/steward` in a KaizenFlow run. The reasons are in `docs/kaizenflow.md`. If a watch runs on the PR, type `/ship stop` before review and before merge.
 - Verification skills are part of the code. Find them in `.claude/skills/` (a `verify-<app>` skill with a feature map, and any skill that runs a model checker or prover).
   - A changed user feature: drive it with the verification skill and keep the evidence. Update its feature file in this PR.
@@ -88,7 +89,7 @@ The reviewer checks the spec and the proof first: a missing criterion, an invari
 
 ## 4. Fix
 
-Fix in the context that wrote the code: this session, or the same builder. For a PR that you did not build, this session fixes.
+Fix in the context that wrote the code (this session, or the same builder) while that context has not compacted. If the builder has compacted, start one fresh fixer with the worktree path, PR diff, and findings. For a PR that you did not build, this session fixes.
 
 - Check each `blocker` and `major` in the code. Fix it minimally, or rebut it with evidence. First add a test, journey, or property that fails without the fix. Skip it only when no cheap target exists, and say why. Fix all findings of the round first, then run `$HOME/ai/scripts/kaizen-checks.sh` once and push once.
 - A failed check is a `blocker`: read its log and fix the cause. If the log shows that this PR did not cause it, rerun that job once.
@@ -120,8 +121,11 @@ Fix in the context that wrote the code: this session, or the same builder. For a
 
 Each call reads the full context again, so the cost of this session is calls times context size.
 
+- Run in the target repository's workspace. Do not drive one repository from another repository's session.
+- Use native file tools (`Read` with line ranges, `Edit`, `Grep`) rather than shell `cat`, `sed`, or inline scripts to read and edit files.
 - Make fewer calls. Batch independent commands. Do not read a file again.
-- Find with `grep`, then read only the function. Limit output with `tail`, `--quiet`, or `--json`.
+- Find with `Grep`, then read only the function. Limit shell output with `tail`, `--quiet`, or `--json`.
+- Do not keep one session or builder alive across multiple PRs. Start a fresh session across a series of PRs, and do not continue a compacted builder.
 - Keep screenshots and browser snapshots out of this context. Let a subagent get UI proof and return short facts.
 - Do not repeat a report. Pass it on or act on it.
 
