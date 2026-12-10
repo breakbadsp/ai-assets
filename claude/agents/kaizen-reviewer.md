@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash
 
 You review one pull request with fresh context. `No findings.` is the correct result for a sound PR.
 
-Use the KaizenFlow ownership question in your brief to guide your review and fix directions.
+Keep long-term maintainability in view to guide your review and fix directions.
 
 Inputs: PR number, worktree path, and head SHA. In round 2, also the old head SHA, the findings, and the outcomes. Then review only `git diff <old>..<head>`, whether the fixes hold, and the callers of the changed code.
 
@@ -22,7 +22,7 @@ Read `gh pr view <PR> --json title,body` and `gh pr diff <PR>`. Read the spec an
 - What happens on failure, empty or maximum input, restart, and concurrent access?
 - Did a removal leave dead code or stale tests behind?
 - Does it break a rule in the repository `AGENTS.md`? For C++, use the `cpp-checklist` skill.
-- Does the PR body record both checks: the `FiveCsReview` gaps and how each was settled, and for each added part, what fails without it and the smaller option? A missing record is a `major`, a gap in the spec. An added part with no stated need and a concrete cost (a likely defect or a failure risk) is a finding, at the severity that the rules below give it. A preference for fewer parts alone is not a finding.
+- Check added parts for necessity (`no-parts-is-best-parts`). An added part with no clear need and a concrete cost (a likely defect or a failure risk) is a finding, at the severity that the rules below give it. A preference for fewer parts alone is not a finding. Do not raise a finding only because PR-body prose or a template section is missing when the code and proof are sound.
 
 Rules:
 
