@@ -47,9 +47,9 @@ STAGES = [
             'deep: write “x over y, and why” in the PR body. Measure the deciding fact if cheap.',
         ]),
         ('author', 'THIS SESSION', 'Build the change', [
-            'Build in the target workspace. Delegate to one fresh builder only if the work will clearly fill this context.',
+            'Build in the target workspace. Delegate only by context isolation (large PRs or reviews), never by org-chart roles.',
             'One builder per PR; never reuse for a second PR. Keep the same builder for fixes only before compaction.',
-            'Match model to depth: sonnet or haiku for quick, merges, and plumbing; opus for deep design and hard logic.',
+            'Match model to depth: sonnet or haiku for quick and plumbing; opus for deep design and hard logic. Commit checkpoints.',
         ]),
         ('proof', 'PROOF AND PR', 'Prove, then push', [
             'Drive changed features with verify-<app>. Run formal checks on verified code.',
@@ -136,7 +136,7 @@ STAGES = [
 
 SIDEBAR = [
     ('HARD LIMITS', 'Stop and report', [
-        'Use the ownership question at every stage. Include it in every delegated task.',
+        'Keep long-term maintainability in view at every decision.',
         'Never weaken a test, property, model, or journey to make it pass.',
         'Never merge with an open blocker or major, an open user-raised critical issue, or a failed or cancelled check.',
         'At most two review rounds. At most one fix pass for failed checks.',

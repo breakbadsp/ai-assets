@@ -36,6 +36,7 @@ Median run: 2.10M weighted tokens, 58 active minutes, 55 orchestrator calls.
   - Driving `oms` from a `fixsim` workspace pushed subagents to shell `cat`, `sed`, and inline `python3` scripts (3,452 `Bash` calls vs 36 `Read` and 16 `Edit`, dumping 11.7M characters of stdout). Sessions now run in the target repository's workspace and use native file tools (`Read`, `Edit`, `Grep`).
   - 97.5% of API calls ran on Opus, including coordination, merges, and small mechanical PRs. Build now matches model weight to task depth.
   - Slow on-demand checks (`cargo-mutants` 216 calls, TLC 115 calls) ran repeatedly inside high-context build loops. Build now defers slow on-demand checks until the code and targeted tests are complete.
+- Harness unhobbling (2026-12-10, after the OMS audit and Anthropic's *Unhobbling agent harnesses*): removed verification and paperwork rituals that add cost without catching defects on frontier models. `FiveCsReview` and `no-parts` records apply to `standard` and `deep` (not `quick`), reviewers judge code and unnecessary parts rather than missing PR-body prose, manual break-on-purpose code edits are skipped when a mutation tool already covers the changed lines, and delegation follows context isolation rather than fixed org-chart roles (no subagent just to run `kaizen-merge.sh`).
 
 ## Proof over review
 

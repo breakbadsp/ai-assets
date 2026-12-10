@@ -9,16 +9,16 @@ Use judgement. Only "Hard limits" are rules. Every other line is a default. Chan
 
 ## 1. Specify
 
-Do this first, before design or code, for every task: a question, requirement, feature, or bug.
+For `standard` and `deep` tasks and for design decisions, do this before code (skip the written record for `quick` and simple changes):
 
 - Apply `FiveCsReview`. Settle each gap it finds, or ask the user about it. Record the gaps and how each was settled.
 - Apply `no-parts-is-best-parts` to each design decision. For each added part, record what fails without it and the smaller option that you considered. Omit a part whose requirement still holds without it.
 
-The PR body records both results.
+The PR body records both results at `standard` and `deep`.
 
 Spend effort here and in proof, not in review. A defect that a proof catches costs one test run. A defect that a reviewer must find costs a full read.
 
-Ask the user only what blocks the work, in one message. Write other assumptions in the PR body. Then state the depth and the reason in one line.
+Ask the user only what blocks the work, in one message. Write other assumptions in the PR body. State the depth, pacing, and reason in one line: finish quickly at `quick` and `standard`, and spend full verification depth at `deep`.
 
 | Depth | Use it when | Proof | Review |
 | --- | --- | --- | --- |
@@ -69,8 +69,9 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
   - is deterministic: inject time, randomness, and the network;
   - turns each counterexample from a model into a test, and each invariant into an assertion or property test in the code.
 - At `deep`, write "x over y, and why" in the PR body first. If one fact decides the design and a cheap throwaway measurement exists, measure it.
+- Delegate only by context isolation (work that will fill this context, or an independent review), never by fixed org-chart roles. Run small PRs, mechanical edits, and `kaizen-merge.sh` directly in this session.
 - Build in this session, in the target repository's workspace. Delegate to one fresh builder only when the work will clearly fill this context. Give it the goal, worktree, and branch. Ask it to return the PR URL, head SHA, and proof in a few lines. Use one builder for one PR: never reuse a builder for a second PR. Keep the same builder for fixes only while its context has not compacted.
-- Match the model to the depth and task. Use a lighter model (sonnet or haiku) for `quick` changes, merges, coordination, and mechanical wiring. Reserve opus for `deep` design, hard invariants, and difficult core logic.
+- Match the model to the depth and task. Use a lighter model (sonnet or haiku) for `quick` changes, coordination, and mechanical wiring. Reserve opus for `deep` design, hard invariants, and difficult core logic. Commit clean checkpoints on long runs.
 - Verify with `$HOME/ai/scripts/kaizen-checks.sh`. It maps the changed files and their blast radius to the checks in `.kaizen-checks`, and runs only those. Run it before the first push. There is no GitHub CI, because it costs money: every check runs on this machine. `kaizen-merge.sh` runs the same script again on the exact head before it merges. If the repository has no `.kaizen-checks`, run its full check once before the first push.
 - Push once, when all code is written. Each push to an open PR needs a fresh review, and the merge gate runs the checks again on the new head. While you build, commit locally and run only targeted unit or property tests, with quiet or truncated output. Defer slow on-demand checks (mutation tests, long simulations, full model sweeps) until the code and targeted tests are complete; run them once before the push, and again after review fixes only when the fix affects them. For a large change or a rewrite, push for backup only to a branch with no PR. Open the PR with `gh pr create` when the code is complete and `kaizen-checks.sh` passes.
 - Do not start `/ship` or `/steward` in a KaizenFlow run. The reasons are in `docs/kaizenflow.md`. If a watch runs on the PR, type `/ship stop` before review and before merge.
@@ -78,7 +79,7 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
   - A changed user feature: drive it with the verification skill and keep the evidence. Update its feature file in this PR.
   - A changed verified code path: run the formal check, then update the model, coverage, and sync commit in this PR.
   - No verification skill, and the repository will get more changes like this one: create it with `create-verification-skill` or, at `deep`, `create-formal-verification-skill`, in a separate PR first. Otherwise, write the gap in the PR body.
-- Every proof must run the changed code and must be able to fail. Show a formal check fail once on a broken variant.
+- Every proof must run the changed code and must be able to fail. Show a formal check fail once on a broken variant; skip manual break-on-purpose code edits when a mutation tool already covers the changed lines.
 - PR body, after the spec: the final proof plan, a proof table (criterion or invariant, proof, result), and the fact that makes the change safe.
 
 ## 3. Review
@@ -109,7 +110,7 @@ Fix in the context that wrote the code (this session, or the same builder) while
 ## Hard limits
 
 - Before you choose or change a system design, read `$HOME/ai/skills/system-design-in-five-pages/SKILL.md`. Use it to find the relevant child skills, then read their original pages before you decide.
-- At every stage, ask yourself, "If I own this codebase and must maintain it for its lifetime, will this decision keep the code easy to read, understand, and scale?" Use the answer to guide your decision. Include this question in every delegated task.
+- Keep long-term maintainability in view: prefer decisions that keep the codebase easy to read, understand, and scale over its lifetime.
 - Never weaken a test, property, model, or verification journey to make it pass. A failure is a finding until you prove the check wrong.
 - Never merge with an open `blocker` or `major`, an open user-raised `critical` issue, or a failed or cancelled check.
 - Merge only through `kaizen-merge.sh`. Never use `--admin`, force push, or push to the base branch. Never merge with `/ship`, `/steward`, auto-merge, or Claude Approvals.
