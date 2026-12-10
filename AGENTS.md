@@ -22,6 +22,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 - Write docs only for what code cannot show: why x was chosen over y,
   constraints, and how to operate or verify. Do not restate code in docs.
 - Use orchestrator judgment to select models and reasoning effort for each task.
+- Delegate to subagents only when context isolation or independent review justifies it, not for fixed org-chart roles or one-command tasks.
 
 ## C++
 
@@ -64,11 +65,9 @@ gives the order of the steps and sends each step to one skill, in
 ## Shared skills
 
 These skills apply to every project. Each is in `$HOME/ai/skills/<name>/SKILL.md`.
-They are manual-only. Read the matching `SKILL.md` when its situation occurs,
-and follow it. At the start of non-trivial work, name the skills that apply
-and read them. Read them again at the step they govern: tests, blast radius
-before a shared change, proof before done. Give their names to subagents that
-do the work.
+They are manual-only. Read the matching `SKILL.md` when its situation occurs
+and follow it. Do not re-read a skill that you already applied in the same
+session. Pass relevant skill names to subagents only when they need them.
 
 - `principle-laziness-protocol`: refactoring, judging diff size, or tempted to add abstractions.
 - `principle-subtract-before-you-add`: sequencing an addition, refactor, or rewrite.
@@ -95,8 +94,8 @@ do the work.
 - `statechart`: checking a TLA+ model of states and showing a bug as a path.
 - `tdd`: a bug or a requirement with a cheap test target; write the failing test first.
 - `unslop`: cutting AI-style wording from prose you write.
-- `FiveCsReview`: every question, requirement, feature, bug, and design decision, before design.
-- `no-parts-is-best-parts`: every question, requirement, feature, bug, and design decision; add a part only when it is necessary.
+- `FiveCsReview`: `standard` and `deep` work and design decisions, before design (skip written records on `quick` edits).
+- `no-parts-is-best-parts`: `standard` and `deep` work and design decisions; add a part only when it is necessary.
 
 ## Samwise
 
