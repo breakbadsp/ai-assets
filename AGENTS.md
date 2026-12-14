@@ -26,41 +26,11 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 ## C++
 
-Before writing, editing, or reviewing C++ code, read the `cpp-principles`
-skill. The C++ rules are one skill per topic, in
-`$HOME/ai/skills/cpp-*/SKILL.md`. Read only the skill for the step in hand:
-
-- `cpp-naming-and-layout`: naming anything, braces, indentation.
-- `cpp-references-pointers-const`: a parameter or local variable: value, reference, or pointer; `const` or not.
-- `cpp-functions`: a function's design, return values, parameter count.
-- `cpp-error-handling`: a function that can fail; `throw`, `try`, `catch`, `noexcept`.
-- `cpp-assertions`: invariants, preconditions, `static_assert`.
-- `cpp-classes-and-composition`: a class or struct, special members, inheritance, `const` member functions.
-- `cpp-resource-management`: ownership, RAII, smart pointers, C handles.
-- `cpp-expressions-and-statements`: initialization, `constexpr` values, casts, narrowing, integer arithmetic.
-- `cpp-concurrency`: threads, locks, atomics, shared data.
-- `cpp-templates`: templates, concepts, type aliases.
-- `cpp-standard-library`: containers, text types, formatting, new dependencies.
-- `cpp-hot-path`: code that runs for each event at a high rate, performance changes.
-- `cpp-source-files`: headers, includes, namespaces.
-- `cpp-comments`: comments and test descriptions.
-- `cpp-checklist`: before C++ work is done, and in C++ review.
+Before writing, editing, or reviewing C++ code, read `$HOME/ai/skills/cpp-principles/SKILL.md`. It routes each topic to one `$HOME/ai/skills/cpp-*/SKILL.md` skill. Read only the skill for the step in hand.
 
 ## Performance
 
-At the start of performance work, read the `perf-optimization` skill. It
-gives the order of the steps and sends each step to one skill, in
-`$HOME/ai/skills/perf-*/SKILL.md`. Read only the skill for the step in hand:
-
-- `perf-optimization`: the plan: goal, steps, gates, bottleneck report.
-- `perf-benchmarks`: tests that detect and measure performance problems.
-- `perf-profiling`: profile in all ways, read the reports, calibrate the tools, A/B proof.
-- `perf-remove-work`: is the work needed at all? Remove, skip, cache, conflate, batch, or move it.
-- `perf-memory`: allocations, arenas and monotonic buffers, page faults, huge pages.
-- `perf-io`: system calls, batching, io_uring, zero-copy, disk durability.
-- `perf-cpu`: top-down stalls, branches, SIMD, threads, PGO and LTO.
-- `perf-data-oriented-design`: cache misses, struct of arrays, hot/cold split, indices.
-- `perf-false-sharing`: threads that write data on the same cache line; `perf c2c`.
+At the start of performance work, read `$HOME/ai/skills/perf-optimization/SKILL.md`. It sets the step order and routes each step to one `$HOME/ai/skills/perf-*/SKILL.md` skill. Read only the skill for the step in hand.
 
 ## Shared skills
 

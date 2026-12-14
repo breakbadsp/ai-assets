@@ -39,3 +39,23 @@ C++ standards document. Where a project rule is stricter, it wins.
    recursion over external data has an upper bound (`cpp-hot-path`).
 8. **Always say why.** A comment explains why the code is written this way,
    not what it does (`cpp-comments`).
+
+## Topic skills
+
+Read only the skill in `$HOME/ai/skills/cpp-*/SKILL.md` for the step in hand:
+
+- `cpp-naming-and-layout`: naming, braces, indentation.
+- `cpp-references-pointers-const`: value, reference, pointer, `const`.
+- `cpp-functions`: function design, return values, parameter count.
+- `cpp-error-handling`: fallible functions, `throw`, `try`, `catch`, `noexcept`.
+- `cpp-assertions`: invariants, preconditions, `static_assert`.
+- `cpp-classes-and-composition`: classes, structs, special members, inheritance, `const` members.
+- `cpp-resource-management`: ownership, RAII, smart pointers, C handles.
+- `cpp-expressions-and-statements`: initialization, `constexpr`, casts, narrowing, integer arithmetic.
+- `cpp-concurrency`: threads, locks, atomics, shared data.
+- `cpp-templates`: templates, concepts, type aliases.
+- `cpp-standard-library`: containers, text types, formatting, new dependencies.
+- `cpp-hot-path`: high-rate event code, performance changes.
+- `cpp-source-files`: headers, includes, namespaces.
+- `cpp-comments`: comments and test descriptions.
+- `cpp-checklist`: before C++ work is done, and in C++ review.
