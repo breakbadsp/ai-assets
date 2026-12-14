@@ -23,7 +23,15 @@ test "$(readlink -- "$HOME/.claude/agents/kaizen-reviewer.md")" = "$tmp/ai/claud
 test "$(readlink -- "$HOME/.claude/commands/samwise.md")" = "$tmp/ai/claude/commands/samwise.md"
 test "$(readlink -- "$HOME/.claude/commands/prose-audit.md")" = "$tmp/ai/claude/commands/prose-audit.md"
 test "$(readlink -- "$HOME/.claude/agents/samwise.md")" = "$tmp/ai/claude/agents/samwise.md"
-test "$(readlink -- "$HOME/.agents/skills/samwise-gardening")" = "$tmp/ai/skills/samwise-gardening"
-test "$(readlink -- "$HOME/.claude/skills/samwise-gardening")" = "$tmp/ai/skills/samwise-gardening"
-test "$(readlink -- "$HOME/.agents/skills/poteto-mode")" = "$tmp/ai/skills/poteto-mode"
-printf 'Installer check passed: %s Claude links.\n' "$count"
+skill_count=0
+for skill_dir in "$tmp"/ai/skills/*; do
+  [[ -f "$skill_dir/SKILL.md" ]] || continue
+  skill_name="$(basename -- "$skill_dir")"
+  for skills_home in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+    test -L "$skills_home/$skill_name"
+    test "$(readlink -- "$skills_home/$skill_name")" = "$skill_dir"
+  done
+  skill_count=$((skill_count + 1))
+done
+test "$skill_count" -gt 0
+printf 'Installer check passed: %s Claude links, %s skills.\n' "$count" "$skill_count"
