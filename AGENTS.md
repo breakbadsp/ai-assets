@@ -56,6 +56,9 @@ session. Pass relevant skill names to subagents only when they need them.
 - `principle-type-system-discipline`: designing types or signatures in statically typed code.
 - `principle-foundational-thinking`: choosing core types and data structures before logic.
 - `principle-redesign-from-first-principles`: a new requirement meets an existing design.
+- `principle-separate-facts-from-assumptions`: a plan or decision rests on beliefs that nothing has checked.
+- `principle-question-inherited-limits`: a constraint or convention has no recorded reason.
+- `principle-test-the-riskiest-assumption`: before you commit to a plan, a design, or a large build.
 - `blast-radius`: finding what a change could break elsewhere before it ships.
 - `create-verification-skill`: building a project-local end-to-end verification skill.
 - `maintain-verification-skill`: a verification skill or its feature map may no longer match the app.
@@ -64,6 +67,7 @@ session. Pass relevant skill names to subagents only when they need them.
 - `statechart`: checking a TLA+ model of states and showing a bug as a path.
 - `tdd`: a bug or a requirement with a cheap test target; write the failing test first.
 - `unslop`: cutting AI-style wording from prose you write.
+- `brainstorm`: a new idea, a new product, or a major component, before design.
 - `FiveCsReview`: `standard` and `deep` work and design decisions, before design (skip written records on `quick` edits).
 - `no-parts-is-best-parts`: `standard` and `deep` work and design decisions; add a part only when it is necessary.
 
