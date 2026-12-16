@@ -11,6 +11,7 @@ Use judgement. Only "Hard limits" are rules. Every other line is a default. Chan
 
 For `standard` and `deep` tasks and for design decisions, do this before code (skip the written record for `quick` and simple changes):
 
+- For a new idea, a new product, or a major component, apply `brainstorm` first. Its record goes in the PR body.
 - Apply `FiveCsReview`. Settle each gap it finds, or ask the user about it. Record the gaps and how each was settled.
 - Apply `no-parts-is-best-parts` to each design decision. For each added part, record what fails without it and the smaller option that you considered. Omit a part whose requirement still holds without it.
 
@@ -144,6 +145,8 @@ Ask the question. Read the skill in `$HOME/ai/skills/` only when the question do
 - Does the test fail without the change? Does it test behavior? (`principle-test-behavior-not-implementation`)
 - Did the proof run the changed code? (`principle-prove-it-works`)
 - Do two failed fixes share one premise? (`principle-attack-the-premise`)
+- Which unchecked belief does the plan need most? Did a cheap test check it before the build? (`principle-separate-facts-from-assumptions`, `principle-test-the-riskiest-assumption`)
+- Does each constraint have a reason that still holds? (`principle-question-inherited-limits`)
 - Is this a redesign? (`architect`)
 - For C++, read `cpp-checklist` once. Read a topic skill only when the checklist sends you there.
 
