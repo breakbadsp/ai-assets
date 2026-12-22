@@ -1,6 +1,7 @@
 ---
 name: system-design-in-five-pages
 description: Find and apply the relevant skills from both parts of Vineer's System Design in Five Pages guide.
+disable-model-invocation: true
 ---
 
 # System design in five pages
