@@ -90,5 +90,4 @@ burst, and one for the 64-command limit.
 
 ## Related skills
 
-- `principle-subtract-before-you-add`: the same rule for any change.
 - `no-parts-is-best-parts`: does this part need to exist?

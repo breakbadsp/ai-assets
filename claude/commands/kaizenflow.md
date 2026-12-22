@@ -39,7 +39,7 @@ For a simple change:
 - Basic checks: the checks that `kaizen-checks.sh` selects (none, when it selects none), `git diff --check`, and a parse check of each changed config or frontmatter file. Run no full test suite.
 - Expedite: open the PR, run `kaizen-merge.sh` when the basic checks pass, and do not wait for remote CI or a second round. The hard limits still apply.
 
-Before you plan new code, use `principle-subtract-before-you-add` to inspect existing parts and callers. Decide what to remove or reuse.
+Before you plan new code, inspect existing parts and callers. Decide what to remove or reuse.
 
 Before code, write the spec at the top of the PR body:
 
@@ -61,7 +61,7 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
 ## 2. Build
 
 - Work on a branch. Use a worktree when the primary checkout is dirty or in use.
-- For a bug, reproduce it as a failing test first, then find the cause (`tdd`).
+- For a bug, reproduce it as a failing test first, then find the cause.
 - Write the tests from the acceptance criteria before the code. See each one fail for the intended reason.
 - Tests carry the regression guard; a model checks the design once. A good test:
   - tests behavior through the public interface, so a refactor does not break it;
@@ -135,16 +135,12 @@ Each call reads the full context again, so the cost of this session is calls tim
 
 Ask the question. Read the skill in `$HOME/ai/skills/` only when the question does not settle the matter.
 
-- What is the smallest diff? (`principle-laziness-protocol`)
-- Did the test fail before the change, for the intended reason? (`tdd`)
+- What is the smallest diff?
 - Could the bug hide in an order of events or an input that no test lists? Can a model or a verifier check all of them? (`create-formal-verification-skill`, `statechart`)
 - Does a verification skill or formal check describe the code that I changed? Is it still true? (`maintain-verification-skill`, `maintain-formal-verification-skill`)
-- Is this the root cause or a symptom? (`principle-fix-root-causes`)
-- Who else reads or calls this? (`blast-radius`)
+- Who else reads or calls this? What could break there that a search does not show?
 - Does each module hide more than it shows? Does each type keep its fields, and so own its invariant? Is there a module cycle? A structure linter can check this, such as `deslop-please` for Rust. Use one when it is worth its cost.
-- Does the test fail without the change? Does it test behavior? (`principle-test-behavior-not-implementation`)
-- Did the proof run the changed code? (`principle-prove-it-works`)
-- Do two failed fixes share one premise? (`principle-attack-the-premise`)
+- Do two failed fixes share one premise? Test it before the next fix.
 - Which unchecked belief does the plan need most? Did a cheap test check it before the build? (`principle-separate-facts-from-assumptions`, `principle-test-the-riskiest-assumption`)
 - Does each constraint have a reason that still holds? (`principle-question-inherited-limits`)
 - Is this a redesign? (`architect`)

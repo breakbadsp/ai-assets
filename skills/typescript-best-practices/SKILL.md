@@ -10,7 +10,7 @@ metadata:
 
 # TypeScript best practices
 
-When available, first read `$HOME/ai/skills/principle-type-system-discipline/SKILL.md` and `$HOME/ai/skills/principle-boundary-discipline/SKILL.md`. Otherwise, use the self-contained rules below: model valid states with types, validate external data once at the boundary, and trust validated domain types inside.
+Use the rules below: model valid states with types, validate external data once at the boundary, and trust validated domain types inside.
 
 | Rule | Summary |
 |------|---------|

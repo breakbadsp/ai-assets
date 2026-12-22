@@ -29,6 +29,6 @@ Use them on the belief that a decision depends on most, or on a belief that you 
 
 Keep the list in proportion. A small task needs no list. A new design needs the three to five beliefs that hold it up.
 
-Related: [Test the Riskiest Assumption](../principle-test-the-riskiest-assumption/SKILL.md) tests the belief that the plan needs most. [Fix Root Causes](../principle-fix-root-causes/SKILL.md) asks "why" until it finds a cause that you can change.
+Related: [Test the Riskiest Assumption](../principle-test-the-riskiest-assumption/SKILL.md) tests the belief that the plan needs most.
 
 Source: BookNote, "How to Use First Principles Thinking to Solve Any Problem", https://x.com/BookNoteApp/status/2132830542512943392
