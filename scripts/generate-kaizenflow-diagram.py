@@ -69,7 +69,7 @@ STAGES = [
         ]),
         ('standard', 'STANDARD · ONE REVIEWER', 'Get a fresh review', [
             'Start kaizen-reviewer with PR number, worktree path, and head SHA.',
-            'Give no opinion about the change. Use Neon (medium) if available, else opus, sonnet, or haiku. No Codex.',
+            'Give no opinion about the change. Use Neon (medium) if available, else Opus 5.6, Sonnet 5.6, or haiku. No Codex.',
             'The reviewer checks the spec and proof first. A proof gap is a major.',
             'A report for another head is void.',
         ]),
