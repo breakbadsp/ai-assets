@@ -127,7 +127,7 @@ STAGES = [
             'State root: ${XDG_STATE_HOME:-$HOME/.local/state}',
             'Ambiguous result: stop and report.',
         ]),
-        ('report', 'AT MOST FIVE LINES', 'Give the final report', [
+        ('report', 'SHORT, WITH OPEN ISSUES', 'Give the final report', [
             'PR URL; depth and reason; rounds; findings and outcomes; merge SHA or open issues.',
             'Name any commits that had no review.',
         ]),
