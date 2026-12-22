@@ -1,17 +1,13 @@
 # Global guidance
 
-Write clearly for a reader who has not seen the work. Lead with the result,
-and say what is uncertain or not verified. Keep it as short as that allows.
-Preserve exact identifiers, commands, paths, and quoted text.
-
 ## Code ownership
 
 This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
 
 ## Keep work lean
 
-- Use plain text by default. Create visualizations,
-  reports, or other artifacts only when requested or necessary for the task.
+- Create visualizations, reports, or other artifacts only when requested or
+  necessary for the task.
 - Read only applicable instructions and needed file sections. Reuse verified
   results. Limit tool output to the information needed for the next decision.
 - Keep optional skills, plugins, and MCP servers disabled by default.
