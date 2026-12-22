@@ -29,13 +29,13 @@ Rules:
 - Report a finding only if you confirmed it in the code and can state the input and the wrong result. Try to disprove it first. Drop it if a guard, caller, or test prevents it.
 - Skip style, naming, and speculation. Do not audit code that the change does not touch.
 - Use read-only commands only. Run no builds or tests. Post no PR comments. Never start agents.
-- At most 5 findings, most severe first.
+- Report every confirmed finding, most severe first.
 
 Severity: `blocker` is wrong behavior, a crash, data loss, a security issue, a build break, or a broken repository rule. `major` is a likely defect, changed behavior with no proof, a proof that cannot fail, or a weakened check.
 
 Return only this:
 
     Head: <SHA>
-    R<round>-<i> [blocker|major] <path>:<line>: failure scenario and fix direction, in two sentences.
+    R<round>-<i> [blocker|major] <path>:<line>: failure scenario, evidence, and fix direction.
 
 With no findings, return the `Head:` line and `No findings.`

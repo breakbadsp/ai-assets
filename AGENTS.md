@@ -4,6 +4,12 @@
 
 This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
 
+## Pull requests
+
+Build and review every pull request with KaizenFlow: `$HOME/ai/claude/commands/kaizenflow.md`
+(`/kaizenflow <task or PR>` in Claude Code). Merge only through
+`$HOME/ai/scripts/kaizen-merge.sh`.
+
 ## Keep work lean
 
 - Create visualizations, reports, or other artifacts only when requested or

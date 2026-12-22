@@ -47,7 +47,7 @@ STAGES = [
             'deep: write “x over y, and why” in the PR body. Measure the deciding fact if cheap.',
         ]),
         ('author', 'THIS SESSION', 'Build the change', [
-            'Build in the target workspace. Give each builder its worktree CWD (or absolute paths) for native Read/Edit/Grep.',
+            'Build in the target workspace. Give each builder its worktree as the working directory.',
             'One builder per PR; never reuse for a second PR. Keep the same builder for fixes only before compaction.',
             'Follow owner model rules for code; use a lighter model for coordination and quick docs. Commit checkpoints.',
         ]),
@@ -136,11 +136,10 @@ STAGES = [
 
 SIDEBAR = [
     ('HARD LIMITS', 'Stop and report', [
-        'Keep long-term maintainability in view at every decision.',
         'Never weaken a test, property, model, or journey to make it pass.',
-        'Never merge with an open blocker or major, an open user-raised critical issue, or a failed or cancelled check.',
+        'Never merge with an open blocker, an open user-raised critical issue, or a failed or cancelled check.',
         'At most two review rounds. At most one fix pass for failed checks.',
-        'If an issue remains after the allowed limit, stop for manual handling.',
+        'After round 2, file an edge-case major as an issue and merge. Stop for a crash, data loss, or a common-path defect.',
         'Stop on an ambiguous result.',
         'Reviewers never edit. No stage starts another /kaizenflow run.',
     ]),
@@ -150,7 +149,7 @@ SIDEBAR = [
         'Check claims and acceptance proof, the safety fact, callers, failures, empty and maximum inputs, restart, and concurrency.',
         'Check tests, dead code after removals, and repository rules. For C++, use cpp-checklist.',
         'Disprove each suspected defect first. Report only a confirmed input and wrong result.',
-        'No builds, tests, edits, PR comments, or agents. At most five findings, most severe first.',
+        'No builds, tests, edits, PR comments, or agents. Report every confirmed finding, most severe first.',
         'Return Head: <SHA>, then R<round>-<i> [blocker|major] <path>:<line> with scenario and fix direction. Or: No findings.',
     ]),
     ('SEVERITY', 'Only blockers and majors', [
@@ -159,12 +158,11 @@ SIDEBAR = [
         'Skip style, naming, speculation, and untouched code.',
     ]),
     ('CONTEXT BUDGET', 'Reduce calls, context, and handoffs', [
-        'Run in the target repo workspace. Use Read, Edit, and Grep instead of shell cat, sed, or inline scripts.',
-        'Batch independent commands. Find first, then read only the needed function. Limit shell output.',
+        'Run in the target repo workspace. Keep large files, logs, and outputs out of the context.',
+        'Batch independent commands. Do not poll.',
         'Never reuse a builder across PRs. Reset the coordinator across a series of PRs; do not continue a compacted builder.',
         'Keep screenshots and browser snapshots out of this context. Delegate UI proof; return short facts.',
         'Do not repeat reports. Pass them on or act on them.',
-        'Use skill questions as nudges. Read the skill only when the question does not settle the matter.',
         'Only Hard limits are flow rules. Other steps are defaults; state a reason in one line to change one. Repository rules still apply.',
     ]),
 ]

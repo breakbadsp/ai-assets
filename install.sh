@@ -7,8 +7,8 @@ if [[ "$asset_root" != "$HOME/ai" ]]; then
   exit 1
 fi
 
-sources=("$asset_root/AGENTS.md" "$asset_root/workspace/AGENTS.md" "$asset_root/conventions/cpp.md")
-targets=("$HOME/.codex/AGENTS.md" "$HOME/AGENTS.md" "$HOME/.codex/conventions/cpp.md")
+sources=("$asset_root/AGENTS.md" "$asset_root/AGENTS.md" "$asset_root/workspace/AGENTS.md" "$asset_root/conventions/cpp.md")
+targets=("$HOME/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md" "$HOME/AGENTS.md" "$HOME/.codex/conventions/cpp.md")
 
 if [[ "${1:-}" == "--skills-only" ]]; then
   sources=()
