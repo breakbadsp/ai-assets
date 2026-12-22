@@ -87,7 +87,7 @@ standards differ from modern_exchng_cpp are in commit `40c70a2`.
 The global links make the skills available to Codex and Claude Code in existing
 and future projects. These skills are manual-only (`disable-model-invocation`),
 so `AGENTS.md` tells agents when to read each one. Claude Code loads
-`AGENTS.md` through an import in `~/.claude/CLAUDE.md`. Codex users can
+`AGENTS.md` through the link `~/.claude/CLAUDE.md`. Codex users can
 select one with `/skills`. Full instructions load when a skill is
 used. Run `./install.sh` after adding another shared skill.
 Use `./install.sh --skills-only` to install skills while preserving existing
