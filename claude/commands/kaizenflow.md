@@ -61,7 +61,7 @@ Before code, write the proof plan in the PR body. Use the decision tables in `$H
 ## 2. Build
 
 - Work on a branch. Use a worktree when the primary checkout is dirty or in use.
-- For a bug, reproduce it as a failing test first, then find the cause. If no practical failing test exists, use the closest executable check and say why.
+- For a bug, reproduce it as a failing test first, then find the cause.
 - Write the tests from the acceptance criteria before the code. See each one fail for the intended reason.
 - Tests carry the regression guard; a model checks the design once. A good test:
   - tests behavior through the public interface, so a refactor does not break it;
@@ -138,11 +138,9 @@ Ask the question. Read the skill in `$HOME/ai/skills/` only when the question do
 - What is the smallest diff?
 - Could the bug hide in an order of events or an input that no test lists? Can a model or a verifier check all of them? (`create-formal-verification-skill`, `statechart`)
 - Does a verification skill or formal check describe the code that I changed? Is it still true? (`maintain-verification-skill`, `maintain-formal-verification-skill`)
-- Is this the root cause or a symptom?
 - Who else reads or calls this? What could break there that a search does not show?
 - Does each module hide more than it shows? Does each type keep its fields, and so own its invariant? Is there a module cycle? A structure linter can check this, such as `deslop-please` for Rust. Use one when it is worth its cost.
-- Did the proof run the changed code? Keep the check as a script. Commit it only when the work is large and needs an audit trail.
-- Do two failed fixes share one premise? Test the premise before the next fix.
+- Do two failed fixes share one premise? Test it before the next fix.
 - Which unchecked belief does the plan need most? Did a cheap test check it before the build? (`principle-separate-facts-from-assumptions`, `principle-test-the-riskiest-assumption`)
 - Does each constraint have a reason that still holds? (`principle-question-inherited-limits`)
 - Is this a redesign? (`architect`)
