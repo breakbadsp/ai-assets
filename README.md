@@ -42,11 +42,11 @@ The repository must be installed at `~/ai` because the guidance uses that path.
 
 ## Shared skills
 
-The original twenty skills come from [Poteto's pstack](https://github.com/cursor/plugins/tree/a66a8931c2dd71f1ed6abf6a52b1898a9f389ae4/pstack),
+The original skills come from [Poteto's pstack](https://github.com/cursor/plugins/tree/a66a8931c2dd71f1ed6abf6a52b1898a9f389ae4/pstack),
 at commit `a66a8931c2dd71f1ed6abf6a52b1898a9f389ae4`. Their instructions
 are unchanged. The [upstream MIT license](skills/LICENSE) applies to these skills.
 
-`typescript-best-practices`, `architect`, and `visual-parity` are adapted from
+`architect` and `visual-parity` are adapted from
 PStack commit `99b609a72323b70204eab407c622f436e858e112`. Each skill records its
 source and includes the upstream MIT license. The adaptations remove external
 skill and fixed model requirements. Visual parity is a standalone skill.

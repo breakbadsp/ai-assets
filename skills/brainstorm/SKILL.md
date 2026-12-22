@@ -24,7 +24,7 @@ Do not use it for small, everyday, or reversible decisions. Copy the known solut
 3. **Limits.** Mark each constraint as real or inherited. Apply [Question Inherited Limits](../principle-question-inherited-limits/SKILL.md) to each inherited one.
 4. **Parts.** Break the problem into parts. For each part, find its real cost: time, money, latency, code, or operations. Measure where you can. The most expensive part is often not the one that you expected.
 5. **Minimum.** Describe the smallest version that meets the goal, starting from nothing. For each part beyond the minimum, state what fails without it, per [No parts is Best parts](../no-parts-is-best-parts/SKILL.md).
-6. **Options.** Using only the facts, write three different solutions. At least one must not look like the first idea. Only then compare them with how others solve the problem: the existing code, libraries, and products. Copy an existing solution if it wins, and write why. For a system design, use [System Design in Five Pages](../system-design-in-five-pages/SKILL.md).
+6. **Options.** Using only the facts, write three different solutions. At least one must not look like the first idea. Only then compare them with how others solve the problem: the existing code, libraries, and products. Copy an existing solution if it wins, and write why.
 7. **Explain.** Explain the chosen option in plain words, in at most five sentences, to a reader with no context. Each place where you stall or need jargon is a gap in understanding. Go back to step 2 for it once. If the gap stays, record it as an open assumption.
 8. **Test.** Apply [Test the Riskiest Assumption](../principle-test-the-riskiest-assumption/SKILL.md) to the chosen option. Commit to the design only after the test passes.
 

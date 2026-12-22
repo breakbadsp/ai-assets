@@ -110,7 +110,6 @@ Fix in the context that wrote the code (this session, or the same builder) while
 
 ## Hard limits
 
-- Before you choose or change a system design, read `$HOME/ai/skills/system-design-in-five-pages/SKILL.md`. Use it to find the relevant child skills, then read their original pages before you decide.
 - Keep long-term maintainability in view: prefer decisions that keep the codebase easy to read, understand, and scale over its lifetime.
 - Never weaken a test, property, model, or verification journey to make it pass. A failure is a finding until you prove the check wrong.
 - Never merge with an open `blocker` or `major`, an open user-raised `critical` issue, or a failed or cancelled check.

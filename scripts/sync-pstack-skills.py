@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the three adapted PStack skills into a project's .agents/skills."""
+"""Copy the two adapted PStack skills into a project's .agents/skills."""
 
 import argparse
 from pathlib import Path
@@ -7,7 +7,7 @@ import shutil
 import sys
 
 
-SKILLS = ("typescript-best-practices", "architect", "visual-parity")
+SKILLS = ("architect", "visual-parity")
 
 
 def main():

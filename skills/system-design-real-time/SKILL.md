@@ -1,6 +1,7 @@
 ---
 name: system-design-real-time
 description: Use Part 2, page 2 of Vineer's system design guide for polling, long polling, WebSockets, server-sent events, and pub/sub.
+disable-model-invocation: true
 ---
 
 # System Design on real-time
