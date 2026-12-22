@@ -19,7 +19,7 @@ List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAU
 
 ## 2. Enforce first and delete dead prose
 
-Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.
+Before you ablate prose, check whether a lint, type, test, or script can enforce the rule. If so, enforce it and delete the prose.
 
 1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
 2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.

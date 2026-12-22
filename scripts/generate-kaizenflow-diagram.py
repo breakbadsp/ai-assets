@@ -42,7 +42,7 @@ STAGES = [
     ('BUILD', 'The same context builds and fixes.', [
         ('prepare', 'BRANCH AND CAUSE', 'Prepare the change', [
             'Work on a branch. Use a worktree if the primary checkout is dirty or in use.',
-            'Bug: reproduce it as a failing test, then find the cause (tdd).',
+            'Bug: reproduce it as a failing test, then find the cause.',
             'Write tests from the criteria first. See each fail for the intended reason.',
             'deep: write “x over y, and why” in the PR body. Measure the deciding fact if cheap.',
         ]),

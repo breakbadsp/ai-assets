@@ -275,7 +275,7 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## Boundary validation
 
-Validate once where data crosses in. Trust types inside. Use the optional shared boundary discipline instructions in [SKILL.md](../SKILL.md) when available.
+Validate once where data crosses in. Trust types inside.
 
 - **Wire formats** (proto, JSON-RPC): parse with `ignoreUnknownFields` so forward-compatible changes don't break old clients.
 - **Persisted JSON:** versioned blob with a try/catch around the parse.

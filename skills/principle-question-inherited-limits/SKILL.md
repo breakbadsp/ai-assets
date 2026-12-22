@@ -14,7 +14,7 @@ Some limits come from facts. Others come from a decision whose reason is gone. C
 - For each constraint that the work must obey, write its source. A real limit comes from a fact: a measured hardware or API limit, a contract, a law, a protocol. An inherited limit comes from a decision: a person, a commit, an old incident, a copied example.
 - For an inherited limit, find the reason. Read `git log` and `git blame`, the PR or issue that added it, the docs, and the tests that guard it.
 - If the reason still holds, keep the limit. Record the reason where the next reader looks.
-- If the reason is gone, remove the limit in a change that keeps the behavior that callers still need. See [Subtract Before You Add](../principle-subtract-before-you-add/SKILL.md). Write in the PR body which reason is gone and the evidence for it.
+- If the reason is gone, remove the limit in a change that keeps the behavior that callers still need. Write in the PR body which reason is gone and the evidence for it.
 - If nobody can find the reason, do not remove the limit silently and do not obey it silently. Ask the owner "why do we do it this way?" Give the evidence and a recommended answer.
 - Expect the question to feel naive. Ask it anyway. Often nobody knows the answer.
 

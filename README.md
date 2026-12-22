@@ -53,7 +53,7 @@ skill and fixed model requirements. Visual parity is a standalone skill.
 
 `create-verification-skill`, `maintain-verification-skill`,
 `create-formal-verification-skill`, `maintain-formal-verification-skill`,
-`statechart`, and `tdd` come from
+and `statechart` come from
 [open-pstack](https://github.com/ericlitman/open-pstack/tree/faf5121/plugins/pstack/skills)
 commit `faf5121`, which tracks Poteto's pstack for Claude Code. The local
 changes add `disable-model-invocation`, remove links to skills this repository

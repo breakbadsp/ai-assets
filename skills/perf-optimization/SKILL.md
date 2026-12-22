@@ -90,5 +90,3 @@ Rules for the report:
 
 - `perf-false-sharing`: threads that write data on the same cache line; `perf c2c`.
 - `cpp-hot-path`: the C++ rules for code that runs for each event.
-- `principle-subtract-before-you-add`: step 4 in general form.
-- `principle-prove-it-works`: step 9 in general form.
