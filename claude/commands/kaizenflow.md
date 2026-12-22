@@ -149,4 +149,4 @@ Ask the question. Read the skill in `$HOME/ai/skills/` only when the question do
 
 On a merge, `kaizen-merge.sh --log` writes the row. On every other exit, also a stop, append one row by hand to `${XDG_STATE_HOME:-$HOME/.local/state}/kaizenflow/<owner>-<repo>.tsv`. A new file starts with the header row. Tab-separated columns: `date`, `task_or_pr`, `depth`, `reviewers`, `rounds`, `blockers`, `majors`, `outcome`, `lesson`. `lesson`: one step or rule to remove or change next time, or `-`.
 
-Final report, at most five lines: PR URL, depth and reason, proofs that ran, rounds, findings and outcomes, and the merge SHA or the open issues. Name any commits that had no review.
+Final report, short, and always with the open issues and anything that had no review: PR URL, depth and reason, proofs that ran, rounds, findings and outcomes, and the merge SHA.

@@ -1,9 +1,8 @@
 # Global guidance
 
-Use [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/)
-for all written communication. Use short, active sentences and consistent
-technical names. Avoid idioms and contractions. Preserve exact identifiers,
-commands, paths, and quoted text. Consult the specification when needed.
+Write clearly for a reader who has not seen the work. Lead with the result,
+and say what is uncertain or not verified. Keep it as short as that allows.
+Preserve exact identifiers, commands, paths, and quoted text.
 
 ## Code ownership
 
@@ -11,7 +10,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 ## Keep work lean
 
-- Keep replies brief. Use plain text by default. Create visualizations,
+- Use plain text by default. Create visualizations,
   reports, or other artifacts only when requested or necessary for the task.
 - Read only applicable instructions and needed file sections. Reuse verified
   results. Limit tool output to the information needed for the next decision.
