@@ -43,8 +43,8 @@ The repository must be installed at `~/ai` because the guidance uses that path.
 ## Shared skills
 
 The original skills come from [Poteto's pstack](https://github.com/cursor/plugins/tree/a66a8931c2dd71f1ed6abf6a52b1898a9f389ae4/pstack),
-at commit `a66a8931c2dd71f1ed6abf6a52b1898a9f389ae4`. Their instructions
-are unchanged. The [upstream MIT license](skills/LICENSE) applies to these skills.
+at commit `a66a8931c2dd71f1ed6abf6a52b1898a9f389ae4`. The
+[upstream MIT license](skills/LICENSE) applies to these skills.
 
 `architect` and `visual-parity` are adapted from
 PStack commit `99b609a72323b70204eab407c622f436e858e112`. Each skill records its
@@ -64,13 +64,13 @@ does not include, and add the technique decision tables in
 `correct`, `no-comments`, `no-prose`, and `poteto-mode` come from
 [Poteto's pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack),
 at commit `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`. Each skill records its
-source and includes the upstream MIT license. `correct` and `no-prose` keep
-the upstream instructions and add provenance frontmatter. `no-comments` and
-`poteto-mode` drop links to skills and tools this repository does not include.
+source and includes the upstream MIT license. These skills are opt-in.
+The local versions adapt skill descriptions and remove dependencies on
+unavailable tools and automatic comment and prose audits.
 `poteto-mode` keeps the eval playbook that `no-prose` runs. `samwise-gardening`
-is local. It runs one gardening pass and calls these skills.
+is local and runs only on request.
 
-To copy the three adapted skills into a project, run:
+To copy `architect` and `visual-parity` into a project, run:
 
 ```sh
 python3 scripts/sync-pstack-skills.py /path/to/project
@@ -85,8 +85,8 @@ C++ rules. Project facts stay in each project. The notes on how the
 standards differ from modern_exchng_cpp are in commit `40c70a2`.
 
 The global links make the skills available to Codex and Claude Code in existing
-and future projects. These skills are manual-only (`disable-model-invocation`),
-so `AGENTS.md` tells agents when to read each one. Claude Code loads
+and future projects. `AGENTS.md` selects the C++, performance and verification
+skills for relevant tasks. Request other shared skills explicitly. Claude Code loads
 `AGENTS.md` through the link `~/.claude/CLAUDE.md`. Codex users can
 select one with `/skills`. Full instructions load when a skill is
 used. Run `./install.sh` after adding another shared skill.

@@ -1,6 +1,6 @@
 ---
 name: principle-question-inherited-limits
-description: "Apply when a constraint, rule, or convention has no recorded reason ('that is how it is done'). Find who set it and why. Keep it when the reason still holds, remove it when the reason is gone, and ask the owner when nobody knows."
+description: "On explicit request only. Trace the origin and current value of inherited constraints."
 disable-model-invocation: true
 ---
 

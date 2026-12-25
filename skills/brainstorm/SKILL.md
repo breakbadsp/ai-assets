@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: "Apply when you brainstorm a new idea, a new product, or a major component, before design. Reason from first principles: state the real goal, separate facts from assumptions, find the minimum, build options from facts, and test the riskiest assumption."
+description: "On explicit request only. Explore alternative designs from first principles."
 disable-model-invocation: true
 ---
 
@@ -28,7 +28,7 @@ Do not use it for small, everyday, or reversible decisions. Copy the known solut
 7. **Explain.** Explain the chosen option in plain words, in at most five sentences, to a reader with no context. Each place where you stall or need jargon is a gap in understanding. Go back to step 2 for it once. If the gap stays, record it as an open assumption.
 8. **Test.** Apply [Test the Riskiest Assumption](../principle-test-the-riskiest-assumption/SKILL.md) to the chosen option. Commit to the design only after the test passes.
 
-Then continue with the normal flow: `FiveCsReview` for the requirement, then design and build.
+Continue with the requested work.
 
 ## Output
 

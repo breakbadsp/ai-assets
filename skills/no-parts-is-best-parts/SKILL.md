@@ -1,6 +1,6 @@
 ---
 name: no-parts-is-best-parts
-description: Apply to every question, requirement, feature, bug, and design decision. Add a part only when it is necessary, and require a clear need and benefit before adding complexity.
+description: "On explicit request only. Review whether design additions justify their costs."
 disable-model-invocation: true
 ---
 

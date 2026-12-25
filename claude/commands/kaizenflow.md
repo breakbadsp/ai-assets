@@ -21,32 +21,31 @@ A change to a gate, a merge script, a test, a check, or security code is never `
 
 For `standard` and `deep`, before code:
 
-- Check the requirement with `FiveCsReview` and each design decision with `no-parts-is-best-parts`. For a new product or a major component, use `brainstorm` first. Record only the gaps, choices, and rejected options that changed a decision.
 - Write the spec in the PR body: the behavior, the acceptance criteria with the proof of each one, and at `deep` the invariants with the harm of each one.
 - Decide which existing checks to update or remove. Use TLA+ only when the order of events is the risk and the area will change again; always rerun an existing model that covers the changed code. `create-formal-verification-skill` has the technique tables. `npx everystate` checks a model with no Java, but confirm its result with TLC once.
 
-Ask the user only what blocks the work, in one message. Spend effort here and in proof, not in review.
+Record assumptions and design trade-offs only when they affect the outcome.
 
 ## 2. Build
 
 - Work on a branch, in a worktree when the primary checkout is dirty or in use.
-- Write tests from the criteria before the code, and see each one fail for the intended reason. Every proof must run the changed code and be able to fail.
-- Opus 5.6 writes code. Sonnet 5.6 or haiku can coordinate and do `quick` edits. Repository or owner model rules win.
+- Choose the order of implementation and tests. Each proof must exercise the changed behavior and detect a failure.
+- Choose models and reasoning effort for the task, subject to owner and repository instructions.
 - Use one builder for one PR. Give a delegated builder its worktree as the working directory. Let it finish the code and the fast checks; run slow checks (mutation tests, long simulations, model sweeps) once from the coordinator, and pass back only the failures.
 - Run `$HOME/ai/scripts/kaizen-checks.sh` before the push. There is no GitHub CI, because it costs money. Commit locally while you build and push once: each push to an open PR needs a fresh review.
-- Update a verification skill (`.claude/skills/`) or a formal model in the same PR as the code that it covers. If there is none and more changes like this one will come, create it first in a separate PR.
+- Update affected verification skills and formal models in the same PR. Add a new one when recurring checks justify the cost. It can ship with the change.
 - The PR body also has a proof table (criterion or invariant, proof, result), the one fact that makes the change safe, and for a check with exemptions, the exact condition of each one.
 
 ## 3. Review
 
-Start `kaizen-reviewer` with the PR number, worktree path, and head SHA, and no opinion about the change. Use Neon at medium effort if it is available, else Opus 5.6, Sonnet 5.6, or haiku; prefer a model that did not write the code. Do not use Codex. A project can name another reviewer. A report for another head SHA is void. A gap in the proof is a `major`, even when the code looks right.
+Start `kaizen-reviewer` with the PR number, worktree path, and head SHA. Give no opinion about the change. Use a fresh context and prefer a different model when practical. A project can name another reviewer. A report for another head SHA is void. A gap in the proof is a `major`, even when the code looks right.
 
 ## 4. Fix
 
 The context that wrote the code fixes it. If that context compacted, start a fresh fixer with the worktree path, the diff, and the findings. For a PR that you did not build, this session fixes.
 
-- Fix each `blocker` and `major`, or rebut it with evidence. First add a test that fails without the fix; if there is no cheap one, say why. Fix the whole round, then check and push once.
-- If a second fix for the same problem fails, test the premise that the fixes share. A problem that survives a fix can use `xhigh` effort.
+- Fix each `blocker` and `major`, or rebut it with evidence. Include a regression test that fails without the fix when practical. Otherwise explain why. Fix the whole round, then check and push once.
+- If a second fix for the same problem fails, test the premise that the fixes share.
 - Run round 2 only when a fix changes behavior beyond the faulty lines, touches callers, or you rebutted a `blocker`. Give the reviewer the old head SHA, the findings, and the outcomes.
 
 ## 5. Merge

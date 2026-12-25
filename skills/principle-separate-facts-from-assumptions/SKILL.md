@@ -1,6 +1,6 @@
 ---
 name: principle-separate-facts-from-assumptions
-description: "Apply when a plan, design, or decision rests on beliefs that nothing has checked. List the beliefs, mark each one fact or assumption, and count a belief as a fact only when this session has evidence for it."
+description: "On explicit request only. Audit the evidence behind a plan or decision."
 disable-model-invocation: true
 ---
 

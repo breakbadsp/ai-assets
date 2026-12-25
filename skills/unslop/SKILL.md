@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
+description: "On explicit request only. Edit prose for common AI writing patterns."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: principle-test-the-riskiest-assumption
-description: "Apply before you commit to a plan, a design, or a large build. Find the one assumption that breaks the plan if it is false, and test it in the smallest and cheapest way first."
+description: "On explicit request only. Design a cheap test for the assumption most likely to invalidate a plan."
 disable-model-invocation: true
 ---
 
