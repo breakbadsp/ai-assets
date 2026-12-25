@@ -1,12 +1,7 @@
 ---
-description: Samwise, one gardening pass. Pull each weed and leave a rule that stops it from growing back.
+description: Run one scoped maintenance pass. Never merge.
 argument-hint: <repo path or PR>
 ---
 
-Run one samwise pass for $ARGUMENTS.
-
-`$ARGUMENTS` is a repository path, or a pull request number or URL. If it is empty, stop and ask for one.
-
-Read `$HOME/ai/skills/samwise-gardening/SKILL.md` and follow it. The assets must be installed at `~/ai`.
-
-One pass only. Open one small pull request per weed. Do not merge.
+Run one pass for $ARGUMENTS using `$HOME/ai/skills/samwise-gardening/SKILL.md`.
+If the target is missing, ask for the repository path, pull request number or URL.

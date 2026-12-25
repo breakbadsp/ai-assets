@@ -87,7 +87,3 @@ order. The feed thread read it every 20 ms. Publishing once per batch (when
 the queue was empty, or after 64 commands) cut the engine cost from 206 to
 107 ns per command. Two tests guard it: one for the final state after a
 burst, and one for the 64-command limit.
-
-## Related skills
-
-- `no-parts-is-best-parts`: does this part need to exist?

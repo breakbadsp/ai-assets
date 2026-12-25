@@ -26,7 +26,7 @@ STAGES = [
             'Task: build, then review. Existing PR: go to Review after the spec check.',
         ]),
         ('frame', 'SPEC BEFORE CODE', 'Write the spec', [
-            'Ask only what blocks the work. Put other assumptions in the PR body.',
+            'Ask only about unresolved choices that change the outcome.',
             'Behavior in user words. Each acceptance criterion names its proof.',
             'deep: invariants with their harm.',
             'Proof plan: create, update, keep, or remove each check; weigh value against cost.',
@@ -42,19 +42,19 @@ STAGES = [
     ('BUILD', 'The same context builds and fixes.', [
         ('prepare', 'BRANCH AND CAUSE', 'Prepare the change', [
             'Work on a branch. Use a worktree if the primary checkout is dirty or in use.',
-            'Bug: reproduce it as a failing test, then find the cause.',
-            'Write tests from the criteria first. See each fail for the intended reason.',
+            'For a bug, reproduce the failure and identify its cause.',
+            'Choose test order. Confirm each check detects the failure it covers.',
             'deep: write “x over y, and why” in the PR body. Measure the deciding fact if cheap.',
         ]),
         ('author', 'THIS SESSION', 'Build the change', [
             'Build in the target workspace. Give each builder its worktree as the working directory.',
             'One builder per PR; never reuse for a second PR. Keep the same builder for fixes only before compaction.',
-            'Follow owner model rules for code; use a lighter model for coordination and quick docs. Commit checkpoints.',
+            'Choose models and effort for the task within owner and repository rules.',
         ]),
         ('proof', 'PROOF AND PR', 'Prove, then push', [
-            'Drive changed features with verify-<app>. Run formal checks on verified code.',
-            'Update the feature map, model, and sync commit in the same PR.',
-            'No skill and more such changes ahead: create one in a separate PR first.',
+            'Exercise changed features. Run applicable formal checks.',
+            'Update affected verification skills and models in the same PR.',
+            'Add a skill in this PR if repeated checks justify it.',
             'Push once: local targeted tests while iterating; run slow checks (mutants, sweeps) once synchronously in the low-context coordinator.',
             'Run $HOME/ai/scripts/kaizen-checks.sh before the push. No GitHub CI.',
             'Open the PR with gh pr create. Do not start /ship or /steward.',
@@ -69,13 +69,13 @@ STAGES = [
         ]),
         ('standard', 'STANDARD · ONE REVIEWER', 'Get a fresh review', [
             'Start kaizen-reviewer with PR number, worktree path, and head SHA.',
-            'Give no opinion about the change. Use Neon (medium) if available, else Opus 5.6, Sonnet 5.6, or haiku. No Codex.',
+            'Give no opinion about the change. Use fresh context and prefer a different model when practical.',
             'The reviewer checks the spec and proof first. A proof gap is a major.',
             'A report for another head is void.',
         ]),
         ('deep', 'DEEP · PROOF FIRST', 'One reviewer and formal checks', [
             'One fresh reviewer checks the code and the formal checks.',
-            'Add a second reviewer, on a different model from that list, only for a risk that no proof covers.',
+            'Add a second reviewer on a different model only for a risk that no proof covers.',
             'Use for concurrency, stored or wire data, auth, secrets, migrations, state machines, or parsers.',
         ]),
     ]),
@@ -83,7 +83,7 @@ STAGES = [
         ('fix', 'AUTHOR OR FRESH FIXER', 'Fix or rebut', [
             'Check each blocker and major. Fix minimally, or rebut with evidence.',
             'If the builder compacted, start a fresh fixer with the worktree, diff, and findings.',
-            'First add a test, journey, or property that fails without the fix. Rerun kaizen-checks.sh.',
+            'Include a regression test when practical or explain why. Rerun kaizen-checks.sh.',
             'For an existing PR, this session fixes.',
         ]),
         ('failed', 'FAILED CHECK = BLOCKER', 'Read the failed log', [

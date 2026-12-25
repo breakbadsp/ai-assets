@@ -1,6 +1,6 @@
 ---
 name: FiveCsReview
-description: "Apply to every question, requirement, feature, and bug before design. Check that each one is complete, correct, concise, clear, and concrete."
+description: "On explicit request only. Review a requirement or bug report for completeness, correctness, concision, clarity and testability."
 disable-model-invocation: true
 ---
 

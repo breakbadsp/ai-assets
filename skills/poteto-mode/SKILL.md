@@ -21,11 +21,9 @@ The remaining triggers live only here:
 - First message -> restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any subagent or worker -> the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Keep the rest of the kickoff to the goal and the task.
 - A fork you could settle by running something -> build a small throwaway prototype and run it instead of asking.
-- Code -> name the data shape first. Across a function boundary -> **architect**.
-- Prose, your reply included -> **unslop**.
-- Before review -> **no-comments**.
-- Shipping UI or CLI behavior -> use the repository's verification skill, or build one with **create-verification-skill**.
-- A number you measured -> follow **perf-benchmarks** and verify what the measurement actually covered.
+- Code -> name the data shape first.
+- Shipping UI or CLI behavior -> exercise the changed behavior using the repository’s verification skill when available.
+- A number you measured -> verify what the measurement actually covered.
 - Bot review comments -> judge each on its merits.
 
 ## Principles

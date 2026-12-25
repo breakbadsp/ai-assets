@@ -36,18 +36,18 @@ Median run: 2.10M weighted tokens, 58 active minutes, 55 orchestrator calls.
   - Driving `oms` from a `fixsim` workspace pushed subagents to shell `cat`, `sed`, and inline `python3` scripts (3,452 `Bash` calls vs 36 `Read` and 16 `Edit`, dumping 11.7M characters of stdout). Sessions now run in the target repository's workspace and use native file tools (`Read`, `Edit`, `Grep`).
   - 97.5% of API calls ran on Opus, including coordination, merges, and small mechanical PRs. Build now matches model weight to task depth.
   - Slow on-demand checks (`cargo-mutants` 216 calls, TLC 115 calls) ran repeatedly inside high-context build loops. Build now defers slow on-demand checks until the code and targeted tests are complete.
-- Harness unhobbling (2026-12-10, after the OMS audit and Anthropic's *Unhobbling agent harnesses*): removed verification and paperwork rituals that add cost without catching defects on frontier models. `FiveCsReview` and `no-parts` records apply to `standard` and `deep` (not `quick`), reviewers judge code and unnecessary parts rather than missing PR-body prose, manual break-on-purpose code edits are skipped when a mutation tool already covers the changed lines, and delegation follows context isolation rather than fixed org-chart roles (no subagent just to run `kaizen-merge.sh`).
+- The 2026-12-10 OMS audit led to less paperwork. Reviewers focus on code and evidence. Mutation tools can replace manual attempts to break covered lines.
 - Follow-up OMS 5-hour profile (2026-12-10, 4.5 PRs shipped in 97.4M tokens, coordinator down to 5.4M / 0 compactions): one core PR still consumed 46.2M tokens because a shared-CWD builder fell back to `Bash` `cat`/`sed`/`python3` edits (97 + 30 calls) and polled `cargo-mutants` 15 times inside a 300K context. Builders now get their worktree as working directory (or explicit absolute paths for native tools) and slow mutation/sweep checks run once synchronously in the low-context coordinator instead of polling inside a high-context builder.
 
 ## Proof over review
 
 Review costs a full read for each round, and finds only what a reader notices. A test, a verification journey, or a formal check costs one run, and catches the same defect on every later change. So KaizenFlow moves effort to the start and the proof:
 
-- Specify first. Before the spec, apply `FiveCsReview` and `no-parts-is-best-parts` (see the command). For a new idea, product, or major component, `brainstorm` comes first: copying a known design is right for most work, but it also copies that design's unchecked assumptions. The reviewer does not check for the brainstorm record, because the 2026-12-10 unhobbling removed reviewer checks for PR-body paperwork. Each acceptance criterion names its proof. At `deep`, each invariant names its formal check.
+- Each acceptance criterion names its proof. At `deep`, each invariant names its check.
 - A proof plan before code. Each check that the change touches is created, updated, kept, or removed, by its value against its cost. The decision tables live in `create-formal-verification-skill/references/techniques.md`, one source for the command and the skill.
 - TLA+ by judgement, not by default. Writing a model is the cost, and each rerun is cheap, so a model pays when the bug can hide in an order of events and the area will change again. Then it guards against regressions on every later change. Other risks get a cheaper check: a property test, a code verifier, or a table test. The PR body records the choice and the reason in one line, so the retro can show when the choice was wrong.
-- Tests come before code and must fail without the change.
-- Verification skills are code. A PR that changes a covered feature or verified code updates the skill in the same PR. Create one in a separate PR when a repository will get more changes of that kind.
+- Test order depends on the task. A regression test should catch the original defect.
+- Keep verification skills and models accurate in the PR that changes the behavior. Repeated checks can justify creating a skill in that same PR.
 - `deep` uses one reviewer and formal checks, not two reviewers. In the baseline, reviewer B alone found something in only 2 of 48 paired rounds. A second reviewer remains for a risk that no proof covers.
 - The reviewer reads the spec and the proof first. A gap in the proof is a `major`.
 

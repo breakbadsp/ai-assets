@@ -10,6 +10,14 @@ Build and review every pull request with KaizenFlow: `$HOME/ai/claude/commands/k
 (`/kaizenflow <task or PR>` in Claude Code). Merge only through
 `$HOME/ai/scripts/kaizen-merge.sh`.
 
+## Working principles
+
+- Use your judgment and match the effort to the cost of a mistake.
+- Verify consequential assumptions when evidence is available.
+- Investigate existing implementations before introducing new ones.
+- Prefer the simplest solution that satisfies the requirements.
+- Ask questions only when unresolved ambiguity materially changes the outcome.
+
 ## Keep work lean
 
 - Create visualizations, reports, or other artifacts only when requested or
@@ -35,24 +43,15 @@ At the start of performance work, read `$HOME/ai/skills/perf-optimization/SKILL.
 
 ## Shared skills
 
-These skills apply to every project. Each is in `$HOME/ai/skills/<name>/SKILL.md`.
-They are manual-only. Read the matching `SKILL.md` when its situation occurs
-and follow it. Do not re-read a skill that you already applied in the same
-session. Pass relevant skill names to subagents only when they need them.
+Use the matching verification skill in `$HOME/ai/skills/<name>/SKILL.md` when needed.
+Read only the skills you need, once per session.
 
-- `principle-separate-facts-from-assumptions`: a plan or decision rests on beliefs that nothing has checked.
-- `principle-question-inherited-limits`: a constraint or convention has no recorded reason.
-- `principle-test-the-riskiest-assumption`: before you commit to a plan, a design, or a large build.
 - `create-verification-skill`: building a project-local end-to-end verification skill.
 - `maintain-verification-skill`: a verification skill or its feature map may no longer match the app.
 - `create-formal-verification-skill`: concurrency, retries, state machines, parsers, or unsafe code need more than tests.
 - `maintain-formal-verification-skill`: code under a formal check changed without a recheck.
 - `statechart`: checking a TLA+ model of states and showing a bug as a path.
-- `unslop`: cutting AI-style wording from prose you write.
-- `brainstorm`: a new idea, a new product, or a major component, before design.
-- `FiveCsReview`: `standard` and `deep` work and design decisions, before design (skip written records on `quick` edits).
-- `no-parts-is-best-parts`: `standard` and `deep` work and design decisions; add a part only when it is necessary.
 
-## Samwise
+Other skills in `$HOME/ai/skills` are opt-in. Use them only on explicit request, including through their dedicated commands.
 
-`samwise-gardening` is the codebase gardener. Read it when the owner asks for one gardening pass, or when you run `/samwise`. It is manual-only. The pass reads `correct`, `no-comments`, `no-prose`, `poteto-mode`, `create-verification-skill`, and `create-formal-verification-skill`. Do not merge a pull request that the pass opens. The owner approves every merge.
+Run `samwise-gardening` only for a requested gardening pass or `/samwise`. The owner approves every merge. Never merge a pull request that the pass opens.
