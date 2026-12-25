@@ -6,6 +6,7 @@ Shared instructions and language conventions for AI coding tools.
 - `conventions/cpp.md`: a pointer to the C++ skills, kept for existing references.
 - `workspace/AGENTS.md`: guidance for the home development workspace.
 - `skills/`: shared PStack skills for simpler code, automation, and verification.
+- [visualize-system](skills/visualize-system/SKILL.md) creates offline, interactive guides that trace requests through a project's modules, threads and queues. Try `$visualize-system trace "one client request"`.
 - `skills/cpp-*`: the C++ coding standards, one skill per topic. `AGENTS.md`
   routes each C++ task to its skill.
 - `skills/perf-*`: the performance improvement plan (`perf-optimization`) and
