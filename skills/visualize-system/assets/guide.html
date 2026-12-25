@@ -230,8 +230,18 @@ function timeline() {
   scene(width,height,svg);
 }
 function describe() {
-  const e=eventAt(selected), ids=inspect?[inspect]:e.parts, p=parts[inspect];
+  const e=eventAt(selected), p=parts[inspect];
   $('back').style.display=inspect?'inline-block':'none';
+  const idle=!e && !inspect;
+  $('change').style.display=idle?'none':'';
+  $('more').hidden=idle;
+  if (idle) {
+    $('context').textContent='Idle';
+    $('title').textContent='No active messages';
+    $('desc').textContent='The next message has yet to arrive.';
+    return;
+  }
+  const ids=inspect?[inspect]:e.parts;
   $('context').textContent=inspect?p.owner:messages[selected].id+' / '+ids.map(k=>parts[k].name).join(' + ');
   $('title').textContent=p?p.name:e.title;
   $('desc').textContent=p?p.why:e.text;
@@ -252,12 +262,12 @@ function describe() {
 }
 function draw(animate=false) {
   if (!eventAt(selected)) selected=indices().find(i=>eventAt(i)) ?? 0;
-  if (!eventAt(selected)) throw Error('No active message at step '+(tick+1));
+  const current=eventAt(selected);
   for (const key of ['map','lanes','one','multi']) {
     $(key).setAttribute('aria-pressed',String(key===view || key===(count===1?'one':'multi')));
   }
-  $('messages').innerHTML=indices().map(i=>'<button data-id="'+i+'" style="--c:'+colors[i]+'" aria-pressed="'+(i===selected)+'">'+(i+1)+' · '+escapeText(messages[i].id)+'</button>').join('');
-  $('state').textContent=inspect?'Inspecting':eventAt(selected).title;
+  $('messages').innerHTML=indices().map(i=>'<button data-id="'+i+'" style="--c:'+colors[i]+'" aria-pressed="'+(!!current && i===selected)+'">'+(i+1)+' · '+escapeText(messages[i].id)+'</button>').join('');
+  $('state').textContent=inspect?'Inspecting':current?.title ?? 'Idle';
   $('step').textContent=(tick+1)+' / '+(end()+1);
   $('scrub').max=end(); $('scrub').value=tick;
   $('prev').disabled=!tick; $('next').disabled=tick===end();
@@ -265,9 +275,11 @@ function draw(animate=false) {
   $('counts').textContent=indices().filter(i=>eventAt(i)).length+' active';
   if (view==='map') map(animate); else timeline();
   const canvas=$('scene');
-  const target=view==='map'?canvas.querySelector('[data-part="'+keys.indexOf(inspect||eventAt(selected).parts[0])+'"]'):canvas.querySelector('[data-tick="'+tick+'"]');
-  const bounds=target.getBoundingClientRect(), box=canvas.getBoundingClientRect();
-  if(bounds.right>box.right || bounds.left<box.left) canvas.scrollLeft+=bounds.left-box.left+(bounds.width-box.width)/2;
+  const target=view==='map'?canvas.querySelector('[data-part="'+keys.indexOf(inspect||current?.parts[0])+'"]'):canvas.querySelector('[data-tick="'+tick+'"]');
+  if (target) {
+    const bounds=target.getBoundingClientRect(), box=canvas.getBoundingClientRect();
+    if(bounds.right>box.right || bounds.left<box.left) canvas.scrollLeft+=bounds.left-box.left+(bounds.width-box.width)/2;
+  }
   describe();
   $('play').textContent=timer?'Ⅱ Pause':tick===end()?'↻ Replay':'▶ Play';
 }
