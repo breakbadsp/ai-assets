@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive system guide</title>
+<style>
+:root{color-scheme:light dark;--paper:var(--background,#fff);--ink:var(--foreground,#1d2938);--dim:var(--muted-foreground,#586778);--line:var(--border,#d2dae2);--pane:var(--card,#fff);--r:var(--radius,12px);--mono:var(--font-mono,ui-monospace,monospace);--teal:light-dark(#00796d,#53dfc3);--blue:light-dark(#365dc5,#91adff);--violet:light-dark(#8942ac,#da9ff6);--gold:light-dark(#a85506,#ffc565);--soft:color-mix(in srgb,var(--ink) 4%,var(--paper));--grid:color-mix(in srgb,var(--ink) 11%,transparent);--rail:color-mix(in srgb,var(--ink) 46%,var(--paper))}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding-block:8px;container-type:inline-size}
+button,select{font:inherit;font-size:13px;font-weight:550;color:inherit;cursor:pointer;background:none;border:1px solid transparent;border-radius:7px;min-height:34px;padding:5px 10px;white-space:nowrap}
+button:hover,select:hover{background:var(--soft);border-color:var(--line)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button svg{vertical-align:-3px;width:16px;height:16px}
+.row,.segment,.transport,.messages,.toolbar,.head,.foot,.sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.head,.toolbar,.sub,.foot{justify-content:space-between}
+.head{margin:0 0 12px}
+.head b{font-size:15px;letter-spacing:-.2px}
+.tag,.mono,code{font-family:var(--mono);font-size:12px}
+.tag{color:var(--dim);font-weight:550;letter-spacing:.06em;font-size:11px;text-transform:uppercase}
+.segment{border-radius:9px;background:var(--soft);gap:1px;padding:3px;flex-wrap:nowrap}
+.segment button{color:var(--dim);min-height:31px;padding:4px 10px}
+.segment button[aria-pressed=true]{background:var(--pane);color:var(--ink);box-shadow:0 1px 3px #1018251f;border-color:var(--line)}
+.stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:12px}
+.sub{padding:10px 14px 5px;gap:4px}
+.sub .tag{letter-spacing:.03em}
+.messages{gap:4px}
+.messages button{color:var(--c);font:600 12px var(--mono);min-height:28px;padding:4px 7px}
+.messages button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.messages button:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}
+#scene{background-image:radial-gradient(var(--grid) .85px,transparent .95px);background-size:14px 14px}
+#scene.lanes{background:none}
+#scene svg{display:block;width:100%;max-height:550px;overflow:visible}
+svg text{font-family:inherit;fill:var(--ink);user-select:none;font-weight:600}
+svg .small{fill:var(--dim);font-weight:500;font-size:11px}
+#scene{overflow-x:auto}
+#scene svg{max-height:none}
+svg [data-part],svg [data-tick]{cursor:pointer}
+svg [data-part]:hover rect,svg [data-part]:focus-visible rect{stroke:var(--teal);stroke-width:2}
+svg [data-tick]:hover .column{fill:var(--grid)}
+.legend{color:var(--dim);font-size:12px;padding:7px 15px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.legend b{color:var(--ink);font-weight:550}
+.transport{gap:5px;margin:12px 0}
+.transport button,.transport select{border:1px solid var(--line);height:36px}
+#play{min-width:85px;background:var(--ink);color:var(--paper);border-color:transparent}
+#play:hover{opacity:.86}
+#prev,#next{padding:5px 8px}
+input[type=range]{accent-color:var(--teal);cursor:pointer;width:100%;margin:0;height:30px}
+.scrub{flex:1;min-width:64px;margin:0 7px}
+#step{min-width:49px;text-align:center;font-variant-numeric:tabular-nums}
+#summary{border-top:1px solid var(--line);padding:13px 0 0}
+#summary h2{margin:3px 0 5px;font-size:19px;line-height:1.25;letter-spacing:-.45px}
+p{margin:0 0 10px}
+#desc{max-width:85ch}
+#context{font:600 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#change{background:var(--soft);border-radius:9px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:11px 15px}
+#change code{display:block;overflow-wrap:anywhere;font-size:12.5px}
+#change .tag{display:block;margin-bottom:3px}
+#change b{font-size:19px;color:var(--dim)}
+#back{display:none;color:var(--teal);padding:3px 6px;min-height:27px}
+details{margin:9px 0 6px}
+summary{cursor:pointer;font-weight:550;font-size:13px;padding:4px 0}
+#detail{font-size:13px;margin:7px 0}
+#refs{display:flex;gap:5px 14px;flex-wrap:wrap}
+a{color:var(--teal);font:12px/1.6 var(--mono);overflow-wrap:anywhere;text-underline-offset:3px}
+.foot{font-size:11.5px;color:var(--dim);padding-top:7px;border-top:1px solid var(--line)}
+@container(max-width:570px){
+.toolbar{gap:6px}.toolbar>.row{width:100%;justify-content:space-between}.toolbar .segment button{padding-inline:7px}.transport button{min-width:28px}.toolbar>.segment:first-child{width:100%}.toolbar>.segment:first-child button{flex:1}
+#scene svg{max-height:none}.sub{padding:9px 9px 3px}.legend{padding:5px 9px 10px;gap:3px;font-size:11px}
+.head{gap:2px}.head b{font-size:14px}.head .tag{font-size:10px}
+.transport{gap:4px}.transport button,.transport select{padding:4px 6px;font-size:12px}
+#prev,#next{padding:4px}#play{min-width:67px}.scrub{margin:0 3px;min-width:36px}
+#step{min-width:41px;font-size:11px}#change{padding:10px;gap:6px}#change code{font-size:11.5px}
+.messages button{padding:3px 5px;font-size:11px}
+}
+@media(prefers-color-scheme:dark){:root{--paper:var(--background,#14181e);--ink:var(--foreground,#edf1f7);--dim:var(--muted-foreground,#adb9c8);--pane:var(--card,#1e252e);--line:var(--border,#38414c)}}
+#intro{margin:10px 0}
+#many[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="head"><b id="heading"></b><span class="tag">Guided simulation</span></div>
+<div class="toolbar">
+<div class="segment" aria-label="Guide">
+<button id="map" aria-pressed="true"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="1" y="2" width="6" height="5" rx="1"/><rect x="11" y="11" width="6" height="5" rx="1"/><path d="M7 4.5H14V11M11 13.5H4V7"/></svg> Flow map</button>
+<button id="lanes" aria-pressed="false"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h6m-2 5h8m-4 5h6"/></svg> Timeline</button>
+</div>
+<div class="segment" aria-label="Traffic" id="many"><button id="one">Single</button><button id="multi">Concurrent</button></div>
+</div>
+<p id="intro"></p>
+<section class="stage"  aria-label="Message activity">
+<div class="sub"><div class="messages" id="messages"></div><span class="tag" id="state"></span></div>
+<div id="scene"></div>
+<div class="legend"><span id="hint"></span><span id="counts"></span></div>
+</section>
+<div class="transport">
+<button id="play"></button>
+<button id="prev" title="Previous step" aria-label="Previous step">◀</button><button id="next" title="Next step" aria-label="Next step">▶</button>
+<div class="scrub"><input id="scrub" type="range" min="0" max="10" value="0" aria-label="Simulation step"></div>
+<span class="mono" id="step"></span>
+<select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+<section id="summary">
+<div class="row"><span id="context"></span><button id="back">↩ Back to message</button></div>
+<h2 id="title"></h2><p id="desc"></p>
+<div id="change"></div>
+<details id="more"><summary>Module notes &amp; source</summary><p id="detail"></p><div id="refs"></div></details>
+</section>
+<div class="foot"><span>Illustrative data and timing · Offline simulation</span><span class="mono" id="revision"></span></div>
+</main>
+<script id="model" type="application/json">
+{
+  "title": "Example · Follow an export request",
+  "intro": "A worker reads queued jobs, writes the result and tells two readers when the file is ready.",
+  "revision": "Fictional example",
+  "sourceRoot": "",
+  "parts": {
+    "api": {"at":[0,0],"name":"API","owner":"Request thread","why":"The API turns a request into a job the worker can run later.","input":"POST /export","output":"Export job","notes":"The request handler checks the fields before submitting a job.","refs":["api.py:12"]},
+    "queue": {"at":[1,0],"name":"Job queue","owner":"Channel","why":"The queue holds jobs until the worker is free.","input":"Job ID","output":"Next job","notes":"This example has one consumer, so a second job can wait behind the first.","refs":["queue.py:8"]},
+    "worker": {"at":[2,0],"name":"Worker","owner":"Worker thread","why":"The worker builds the file outside the request thread.","input":"Job","output":"CSV file","notes":"Each job has its own output path.","refs":["worker.py:20"]},
+    "result": {"at":[2,1],"name":"Result","owner":"Worker thread","why":"The worker announces completion after the write succeeds.","input":"Saved file","output":"Ready event","notes":"Both readers use the same job ID to identify the file.","refs":["worker.py:42"]},
+    "screen": {"at":[1,1],"name":"Dashboard","owner":"Web client","why":"The dashboard displays the latest status for a job.","input":"Ready event","output":"Download link","notes":"The browser updates the row by job ID.","refs":["screen.js:10"]},
+    "audit": {"at":[2,2],"name":"Audit","owner":"Audit thread","why":"The audit log keeps a history of finished jobs.","input":"Ready event","output":"Log entry","notes":"The audit writer can complete independently of the screen.","refs":["audit.py:18"]}
+  },
+  "steps": {
+    "parse":{"parts":["api"],"via":[],"title":"Read the request","text":"The API accepts the export request and assigns a job ID.","before":"format=csv","after":"Export job"},
+    "wait":{"parts":["queue"],"via":[["api","queue"]],"title":"Wait in the queue","text":"The handler submits the job. It stays queued until the worker takes it.","before":"New job","after":"Pending"},
+    "write":{"parts":["worker"],"via":[["queue","worker"]],"title":"Build the file","text":"The worker takes the next job and writes its rows.","before":"Pending","after":"CSV bytes"},
+    "ready":{"parts":["result"],"via":[["worker","result"]],"title":"Publish the result","text":"The file is complete. The worker publishes its location.","before":"CSV file","after":"Ready event"},
+    "show":{"parts":["screen","audit"],"via":[["result","screen"],["result","audit"]],"title":"Notify two readers","text":"The dashboard shows the link and the audit log records completion. Either can finish first.","before":"Ready event","after":"Download link + log entry"}
+  },
+  "messages": [
+    {"id":"Job 1","schedule":["parse","wait","write","ready","show"]},
+    {"id":"Job 2","schedule":[null,"parse","wait","wait","write","ready","show"]},
+    {"id":"Job 3","schedule":[null,null,"parse","wait","wait","wait","write","ready","show"]}
+  ]
+}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const model = JSON.parse($('model').textContent);
+const {parts, steps, messages} = model;
+const keys = Object.keys(parts);
+const colors = ['var(--teal)', 'var(--blue)', 'var(--violet)'];
+const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const edges = new Map();
+for (const [name, step] of Object.entries(steps)) {
+  if (!step.parts.length || step.parts.some(id => !Object.hasOwn(parts,id))) throw Error('Unknown part in '+name);
+  for (const [from,to] of step.via) {
+    if (!Object.hasOwn(parts,from) || !step.parts.includes(to)) throw Error('Invalid edge in '+name);
+    edges.set(JSON.stringify([from,to]),[from,to]);
+  }
+}
+if (!messages.length || messages.length>colors.length) throw Error('Use one to three messages');
+for (const {id,schedule} of messages) {
+  const first = schedule.findIndex(s => s!==null);
+  if (first<0 || schedule.slice(first).some(s => !Object.hasOwn(steps,s))) throw Error('Invalid schedule for '+id);
+}
+const endOf = i => messages[i].schedule.length-1;
+const startOf = i => messages[i].schedule.findIndex(s => s!==null);
+if (startOf(0)!==0) throw Error('Start the first message at step one');
+let tick=0, selected=0, count=1, view='map', inspect=null, timer=null;
+const indices = () => messages.slice(0,count).map((_,i)=>i);
+const end = () => Math.max(...indices().map(endOf));
+const eventAt = (i,t=tick) => steps[messages[i].schedule[t]];
+const present = (key,t=tick) => indices().filter(i=>eventAt(i,t)?.parts.includes(key));
+const rect = (x,y,w,h,fill,r=4) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>';
+const text = (x,y,v,cls='') => '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" class="'+cls+'">'+escapeText(v)+'</text>';
+const partGroup = (key,svg) => '<g tabindex="0" role="button" data-part="'+keys.indexOf(key)+'"><title>Inspect '+escapeText(parts[key].name)+'</title>'+svg+'</g>';
+function scene(w,h,content) {
+  $('scene').className=view;
+  $('scene').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="min-width:'+Math.round(w*.84)+'px">'+content+'</svg>';
+}
+function map(animate) {
+  const cols=1+Math.max(...keys.map(k=>parts[k].at[0]));
+  const rows=1+Math.max(...keys.map(k=>parts[k].at[1]));
+  const center=k=>[85+parts[k].at[0]*170,52+parts[k].at[1]*104];
+  let svg='<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="var(--rail)" d="M0 0L6 3L0 6Z"/></marker></defs>';
+  for (const [from,to] of edges.values()) {
+    const [x,y]=center(from),[u,v]=center(to),dx=u-x,dy=v-y;
+    const cut=1/Math.max(Math.abs(dx)/63,Math.abs(dy)/29);
+    if (!Number.isFinite(cut)) throw Error('Overlapping endpoints '+from+' and '+to);
+    const d='M'+(x+dx*cut)+' '+(y+dy*cut)+' L'+(u-dx*cut)+' '+(v-dy*cut);
+    svg+='<path stroke="var(--rail)" stroke-width="1.6" marker-end="url(#arrow)" d="'+d+'"/>';
+    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    for (const i of indices()) {
+      const e=eventAt(i);
+      if (!e || e===eventAt(i,tick-1) || !e.via.some(([a,b])=>a===from&&b===to)) continue;
+      const duration=Math.min(.7,2/Number($('speed').value));
+      svg+='<circle r="5" fill="'+colors[i]+'"><animateMotion dur="'+duration+'s" path="'+d+'"/><set attributeName="visibility" to="hidden" begin="'+duration+'s"/></circle>';
+    }
+  }
+  for (const key of keys) {
+    const [x,y]=center(key), part=parts[key], here=present(key);
+    const color=inspect===key?'var(--ink)':colors[here.includes(selected)?selected:here[0]]||'var(--rail)';
+    let node='<g stroke="'+color+'" stroke-width="'+(here.length||inspect===key?2:1)+'">'+rect(x-62,y-28,124,56,'var(--pane)',8)+'</g>';
+    node+=text(x,y-2,part.name)+text(x,y+15,part.owner,'small');
+    here.forEach((i,n)=>{
+      const cx=x+52-22*n;
+      node+=rect(cx-10,y-38,20,20,colors[i],10)+'<g style="--ink:var(--paper)">'+text(cx,y-23,i+1)+'</g>';
+    });
+    svg+=partGroup(key,node);
+  }
+  scene(cols*170,rows*104,svg);
+}
+function timeline() {
+  const width=140+34*(end()+1),height=36+34*keys.length;
+  let svg='';
+  keys.forEach((key,r)=>{
+    const y=34+r*34;
+    svg+=partGroup(key,rect(4,y,126,30,key===inspect?'var(--grid)':'var(--pane)')+text(67,y+20,parts[key].name));
+  });
+  for (let t=0;t<=end();t++) {
+    const x=136+34*t;
+    svg+='<g data-tick="'+t+'"><g class="column">'+rect(x,2,32,height-4,t===tick?'var(--grid)':'transparent')+'</g>'+text(x+16,23,t+1);
+    keys.forEach((key,r)=>{
+      const here=present(key,t);
+      here.forEach((i,n)=>{
+        const y=34+r*34, w=30/here.length;
+        svg+='<g data-id="'+i+'" opacity="'+(t>tick?.42:1)+'">'+rect(x+1+n*w,y,w-1,30,colors[i],3)+
+          '<text x="'+(x+1+(n+.5)*w)+'" y="'+(y+19)+'" text-anchor="middle" style="fill:var(--paper);font-size:11px">'+(i+1)+'</text></g>';
+      });
+    });
+    svg+='</g>';
+  }
+  scene(width,height,svg);
+}
+function describe() {
+  const e=eventAt(selected), ids=inspect?[inspect]:e.parts, p=parts[inspect];
+  $('back').style.display=inspect?'inline-block':'none';
+  $('context').textContent=inspect?p.owner:messages[selected].id+' / '+ids.map(k=>parts[k].name).join(' + ');
+  $('title').textContent=p?p.name:e.title;
+  $('desc').textContent=p?p.why:e.text;
+  const field=(label,value)=>'<div><span class="tag">'+label+'</span><code>'+escapeText(value)+'</code></div>';
+  $('change').innerHTML=field('Input',p?p.input:e.before)+'<b>→</b>'+field('Output',p?p.output:e.after);
+  $('detail').textContent=ids.map(k=>parts[k].notes).join(' ');
+  $('refs').replaceChildren();
+  for (const ref of new Set(ids.flatMap(k=>parts[k].refs))) {
+    const link=model.sourceRoot.startsWith('https://');
+    const el=document.createElement(link?'a':'code');
+    el.textContent=ref;
+    if (link) {
+      el.href=model.sourceRoot+ref.replace(/:(\d+)$/,'#L$1');
+      el.target='_blank'; el.rel='noopener noreferrer';
+    }
+    $('refs').append(el);
+  }
+}
+function draw(animate=false) {
+  if (!eventAt(selected)) selected=indices().find(i=>eventAt(i)) ?? 0;
+  if (!eventAt(selected)) throw Error('No active message at step '+(tick+1));
+  for (const key of ['map','lanes','one','multi']) {
+    $(key).setAttribute('aria-pressed',String(key===view || key===(count===1?'one':'multi')));
+  }
+  $('messages').innerHTML=indices().map(i=>'<button data-id="'+i+'" style="--c:'+colors[i]+'" aria-pressed="'+(i===selected)+'">'+(i+1)+' · '+escapeText(messages[i].id)+'</button>').join('');
+  $('state').textContent=inspect?'Inspecting':eventAt(selected).title;
+  $('step').textContent=(tick+1)+' / '+(end()+1);
+  $('scrub').max=end(); $('scrub').value=tick;
+  $('prev').disabled=!tick; $('next').disabled=tick===end();
+  $('hint').textContent=view==='map'?'Select a component to inspect it.':'Select a step. Faint cells show future steps.';
+  $('counts').textContent=indices().filter(i=>eventAt(i)).length+' active';
+  if (view==='map') map(animate); else timeline();
+  const canvas=$('scene');
+  const target=view==='map'?canvas.querySelector('[data-part="'+keys.indexOf(inspect||eventAt(selected).parts[0])+'"]'):canvas.querySelector('[data-tick="'+tick+'"]');
+  const bounds=target.getBoundingClientRect(), box=canvas.getBoundingClientRect();
+  if(bounds.right>box.right || bounds.left<box.left) canvas.scrollLeft+=bounds.left-box.left+(bounds.width-box.width)/2;
+  describe();
+  $('play').textContent=timer?'Ⅱ Pause':tick===end()?'↻ Replay':'▶ Play';
+}
+function stop() {
+  clearTimeout(timer);
+  timer=null;
+}
+function go(t,i=selected) {
+  stop();
+  inspect=null;
+  tick=Math.max(0,Math.min(t,end()));
+  selected=i;
+  draw(true);
+}
+function play() {
+  stop();
+  inspect=null;
+  if (tick<end()) timer=setTimeout(()=>{tick++;play()},3200/Number($('speed').value));
+  draw(true);
+}
+$('play').onclick=()=>{
+  if (timer) {stop();draw();return}
+  if (tick===end()) {tick=0;selected=0}
+  play();
+};
+$('speed').onchange=()=>{if(timer)play()};
+$('prev').onclick=()=>go(tick-1);
+$('next').onclick=()=>go(tick+1);
+$('scrub').oninput=e=>go(+e.target.value);
+$('one').onclick=()=>{
+  const local=tick-startOf(selected);
+  count=1; go(local,0);
+};
+$('multi').onclick=()=>{count=messages.length;go(tick)};
+for (const key of ['map','lanes']) $(key).onclick=()=>{view=key;draw()};
+$('messages').onclick=e=>{
+  const b=e.target.closest('[data-id]');
+  if (!b) return;
+  const i=+b.dataset.id;
+  go(Math.max(startOf(i),Math.min(endOf(i),tick)),i);
+};
+$('back').onclick=()=>{inspect=null;draw()};
+$('scene').onclick=e=>{
+  const part=e.target.closest('[data-part]'), col=e.target.closest('[data-tick]');
+  if (part) {stop();inspect=keys[+part.dataset.part];draw()}
+  if (col) go(+col.dataset.tick,+(e.target.closest('[data-id]')?.dataset.id??selected));
+};
+$('scene').onkeydown=e=>{
+  if (e.target.hasAttribute('data-part') && [' ','Enter'].includes(e.key)) {
+    e.preventDefault();
+    e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    $('back').focus();
+  }
+};
+$('many').hidden=messages.length===1;
+$('heading').textContent=document.title=model.title;
+$('intro').textContent=model.intro;
+$('revision').textContent=model.revision;
+draw();
+</script>
+</body>
+</html>
