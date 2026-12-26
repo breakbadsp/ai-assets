@@ -15,6 +15,7 @@ Shared instructions and language conventions for AI coding tools.
 - `docs/kaizenflow.md`, `claude/commands/kaizenflow.md`, and `claude/agents/kaizen-reviewer.md` contain the KaizenFlow workflow and reviewer prompts. `scripts/flow-cost.py` measures the cost of KaizenFlow runs.
 - `skills/samwise-gardening`, `claude/agents/samwise.md`, and `claude/commands/samwise.md` are the codebase gardener. `templates/github/samwise.yml` is a copyable GitHub Actions workflow. It is not active in this repository.
 - `claude/commands/prose-audit.md` is the `/prose-audit` command. It audits unstructured agent-facing text.
+- `claude/commands/settle.md` is the `/settle` command. It runs the `Settle` workflow in `AGENTS.md`.
 - `install.sh`: links these assets into the locations agents discover.
 
 ## Restore or install
@@ -30,6 +31,8 @@ cd ~/ai
 The installer creates these links:
 
 - `~/.codex/AGENTS.md` → `~/ai/AGENTS.md`
+- `~/.claude/CLAUDE.md` → `~/ai/AGENTS.md`
+- `~/.agents/AGENTS.md` → `~/ai/AGENTS.md`
 - `~/AGENTS.md` → `~/ai/workspace/AGENTS.md`
 - `~/.codex/conventions/cpp.md` → `~/ai/conventions/cpp.md`
 - `~/.claude/commands/<name>.md` → matching files in `~/ai/claude/commands/`
