@@ -35,7 +35,7 @@ Delete only what the owner approved in this conversation. Just before each delet
 | Rust toolchains | `rustup toolchain uninstall <name>`, after checking `rust-toolchain.toml` files |
 | Podman | `podman image prune` (dangling only) |
 | pacman | `sudo paccache -rk2`, `sudo paccache -ruk0` |
-| Worktree | `git worktree remove <path>`, never with `--force` |
+| Worktree | `git -C <path> status --porcelain --ignored`, then `git worktree remove <path>`, never with `--force` |
 
 Write paths out in full in `rm` commands. Claude Code blocks `rm` on a variable, so check first, then delete by literal path or glob.
 For SQLite files, remove the `-wal` and `-shm` files with the main file, and select by the date in the name: the side files have newer modification times.
@@ -43,6 +43,7 @@ For SQLite files, remove the `-wal` and `-shm` files with the main file, and sel
 Never:
 
 - remove a worktree with uncommitted or unpushed work. Removing only its build directory is fine.
+- remove a worktree with ignored files other than build output or caches (`.env`, databases, recordings) unless the owner approved those files by name. Git deletes ignored files without a warning.
 - use `podman system prune --volumes`, or `-a` without approval for the named images.
 - empty the pacman cache completely: the previous versions are the way back from a bad update.
 - delete snapshots by hand. Snapper and Limine manage them.

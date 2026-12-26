@@ -20,14 +20,10 @@ top() { du -xh -d1 -- "$1" | sort -rh | sed -n "2,$2p"; }
 build_dirs() {
   find "$HOME" -xdev \( -path "$HOME/.cache" -o -path "$HOME/.cargo" -o -path "$HOME/.rustup" \
       -o -path "$HOME/.npm" -o -path "$HOME/.local" -o -path "$HOME/.config" -o -name .git \) -prune \
-    -o -type d \( -name target -o -name node_modules -o -name 'build*' -o -name .venv \) -prune -print0 |
-  while IFS= read -r -d '' dir; do
-    case "${dir##*/}" in
-      target) [[ -f "$dir/CACHEDIR.TAG" ]] || continue ;;
-      build*) [[ -f "$dir/CMakeCache.txt" ]] || continue ;;
-    esac
-    printf '%s\0' "$dir"
-  done | xargs -0 -r -P4 -n8 du -xsm | awk '$1 >= 200' | sort -rn |
+    -o -type d \( -name node_modules -o -name .venv \
+      -o -name target -exec test -f '{}/CACHEDIR.TAG' \; \
+      -o -path '*/build*' -exec test -f '{}/CMakeCache.txt' \; \) -prune -print0 |
+  xargs -0 -r -P4 -n8 du -xsm | awk '$1 >= 200' | sort -rn |
   while IFS=$'\t' read -r mb dir; do
     newest="$(find "$dir" -xdev -maxdepth 3 -printf '%T@\n' | sort -rn | head -1)"
     idle=$(( ($(date +%s) - ${newest%.*}) / 86400 ))
