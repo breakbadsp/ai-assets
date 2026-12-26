@@ -16,6 +16,7 @@ Shared instructions and language conventions for AI coding tools.
 - `skills/samwise-gardening`, `claude/agents/samwise.md`, and `claude/commands/samwise.md` are the codebase gardener. `templates/github/samwise.yml` is a copyable GitHub Actions workflow. It is not active in this repository.
 - `claude/commands/prose-audit.md` is the `/prose-audit` command. It audits unstructured agent-facing text.
 - `claude/commands/settle.md` is the `/settle` command. It runs the `Settle` workflow in `AGENTS.md`.
+- `skills/disk-cleanup` is the `/disk-cleanup` skill. It reports disk usage and deletes only what the owner approves.
 - `install.sh`: links these assets into the locations agents discover.
 
 ## Restore or install
