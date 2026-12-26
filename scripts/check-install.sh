@@ -18,10 +18,15 @@ done
 test "$count" -gt 0
 # A second run must succeed and keep the same links.
 "$tmp/ai/install.sh" >/dev/null
+test "$(readlink -- "$HOME/.codex/AGENTS.md")" = "$tmp/ai/AGENTS.md"
+test "$(readlink -- "$HOME/.claude/CLAUDE.md")" = "$tmp/ai/AGENTS.md"
+test "$(readlink -- "$HOME/.agents/AGENTS.md")" = "$tmp/ai/AGENTS.md"
+test "$(readlink -- "$HOME/AGENTS.md")" = "$tmp/ai/workspace/AGENTS.md"
 test "$(readlink -- "$HOME/.claude/commands/kaizenflow.md")" = "$tmp/ai/claude/commands/kaizenflow.md"
 test "$(readlink -- "$HOME/.claude/agents/kaizen-reviewer.md")" = "$tmp/ai/claude/agents/kaizen-reviewer.md"
 test "$(readlink -- "$HOME/.claude/commands/samwise.md")" = "$tmp/ai/claude/commands/samwise.md"
 test "$(readlink -- "$HOME/.claude/commands/prose-audit.md")" = "$tmp/ai/claude/commands/prose-audit.md"
+test "$(readlink -- "$HOME/.claude/commands/settle.md")" = "$tmp/ai/claude/commands/settle.md"
 test "$(readlink -- "$HOME/.claude/agents/samwise.md")" = "$tmp/ai/claude/agents/samwise.md"
 skill_count=0
 for skill_dir in "$tmp"/ai/skills/*; do

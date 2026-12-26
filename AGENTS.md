@@ -10,6 +10,18 @@ Build and review every pull request with KaizenFlow: `$HOME/ai/claude/commands/k
 (`/kaizenflow <task or PR>` in Claude Code). Merge only through
 `$HOME/ai/scripts/kaizen-merge.sh`.
 
+## Settle
+
+When asked to `settle` (or `/settle`):
+
+- If the current branch or worktree has uncommitted, unpushed, or unmerged changes:
+  1. Commit and push the branch, open or update its pull request against the repository's default branch (`main` or `master`), and run required checks.
+  2. Complete any required KaizenFlow review and merge through `$HOME/ai/scripts/kaizen-merge.sh` with `--cleanup`.
+  3. Fast-forward the primary checkout's default branch if clean, and remove any leftover temporary worktree or merged branch.
+- Settle the thread with `t3_thread_organize` (`action: "settle"`).
+- If there are no changes to land, just settle the thread.
+- Stop without settling if checks fail, blockers are open, or a non-quick change still needs review.
+
 ## Working principles
 
 - Use your judgment and match the effort to the cost of a mistake.
