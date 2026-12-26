@@ -39,4 +39,22 @@ for skill_dir in "$tmp"/ai/skills/*; do
   skill_count=$((skill_count + 1))
 done
 test "$skill_count" -gt 0
+
+# Pre-existing Omarchy comment-only stub at ~/.agents/AGENTS.md is replaced.
+rm -- "$HOME/.agents/AGENTS.md"
+printf '<!-- Your instructions for every coding agent. Omarchy links this file into each agent harness. -->\n' >"$HOME/.agents/AGENTS.md"
+"$tmp/ai/install.sh" >/dev/null
+test -L "$HOME/.agents/AGENTS.md"
+test "$(readlink -- "$HOME/.agents/AGENTS.md")" = "$tmp/ai/AGENTS.md"
+
+# Pre-existing user-written ~/.agents/AGENTS.md must still be refused and kept intact.
+rm -- "$HOME/.agents/AGENTS.md"
+printf '<!-- Omarchy stub -->\nKeep my local rule.\n' >"$HOME/.agents/AGENTS.md"
+if "$tmp/ai/install.sh" >/dev/null 2>&1; then
+  printf 'Expected install.sh to refuse replacing user-written ~/.agents/AGENTS.md\n' >&2
+  exit 1
+fi
+test ! -L "$HOME/.agents/AGENTS.md"
+grep -Fq 'Keep my local rule.' "$HOME/.agents/AGENTS.md"
+
 printf 'Installer check passed: %s Claude links, %s skills.\n' "$count" "$skill_count"
