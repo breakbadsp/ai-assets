@@ -17,6 +17,7 @@ Shared instructions and language conventions for AI coding tools.
 - `claude/commands/prose-audit.md` is the `/prose-audit` command. It audits unstructured agent-facing text.
 - `claude/commands/settle.md` is the `/settle` command. It runs the `Settle` workflow in `AGENTS.md`.
 - `skills/disk-cleanup` is the `/disk-cleanup` skill. It reports disk usage and deletes only what the owner approves.
+- `skills/change-cost` is the `/change-cost` skill. It analyses how hard a repository is to change and why, and compares with the last run. It changes nothing and keeps its reports in `~/.local/state/change-cost/`.
 - `install.sh`: links these assets into the locations agents discover.
 
 ## Restore or install
