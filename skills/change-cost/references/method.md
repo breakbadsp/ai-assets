@@ -19,7 +19,9 @@ run the check for it. Drop a number that changed no decision in two runs.
 A small window has few changes: under about ten of one kind, name the changes and not the
 percentages. The script sees a change as one merge, so rework inside one pull request is in
 its commits and its review only. Moved code counts as replaced. A kind comes from the prefix
-of the title or the branch: correct the wrong ones that you see.
+of the title or the branch, and the class of a file from its path. Look at two or three rows
+of `--list`, correct a wrong kind by hand, and add `--test` or `--generated` for a wrong class.
+Write the options that you used in part 10, so that the next run uses the same.
 
 ## Questions for each change of the sample
 

@@ -35,13 +35,13 @@ SOURCE = set(
     " scala sh bash sql css scss html qml lua zig ex exs hs ml proto".split()
 )
 GENERATED_RE = re.compile(
-    r"(^|/)(generated|gen|vendor|third_party|node_modules|dist)/|(^|/)[^/]*(\.lock|-lock\.\w+|\.min\.\w+|\.pb\.\w+)$"
+    r"(^|/)(generated|gen|vendor|third_party|node_modules|dist)/|(^|/)[^/]*(\.lock|-lock\.(json|ya?ml)|\.min\.\w+|\.pb\.\w+)$"
 )
 TEST_RE = re.compile(
     r"(^|/)(tests?|testing|__tests__|spec|e2e|bench(es|marks?)?|fuzz|fixtures?|testdata|golden|snapshots?|verification)/"
-    r"|(^|/)(tests?|test_[^/]*|[^/]*[._-](tests?|spec|bench))\.\w+$|(^|/)[^/]*Tests?\.\w+$"
+    r"|(^|/)(test(s|ing)?|test[_-][^/]*|[^/]*[._-](tests?|spec|bench))\.\w+$|(^|/)[^/]*Tests?\.\w+$"
 )
-DOC_RE = re.compile(r"(^|/)docs?/|\.(md|rst|adoc|txt)$")
+DOC_RE = re.compile(r"(^|/)docs?/|\.(md|rst|adoc)$")
 KINDS = {
     "feat": "add", "feature": "add", "add": "add", "fix": "fix", "bugfix": "fix", "hotfix": "fix",
     "revert": "remove", "remove": "remove", "delete": "remove", "drop": "remove", "refactor": "change",
@@ -207,10 +207,11 @@ def add_reviews(repo, changes):
     try:
         url = git(repo, "remote", "get-url", "origin").strip()
     except subprocess.CalledProcessError:
-        return
+        return 0
     slug = "-".join(re.split(r"[/:]", re.sub(r"\.git$", "", url.rstrip("/")))[-2:])
     folder = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "kaizenflow")
     by_pr = {change.pr: change for change in changes if change.pr}
+    unread = 0
     for name in os.listdir(folder) if os.path.isdir(folder) else []:
         if name.lower() != f"{slug}.tsv".lower():
             continue
@@ -218,10 +219,13 @@ def add_reviews(repo, changes):
             for row in rows:
                 cells = row.rstrip("\n").split("\t")
                 pr = re.match(r"(?:PR\s*)?#?(\d+)\b", cells[1]) if len(cells) >= 8 else None
-                if pr and int(pr.group(1)) in by_pr and all(c.isdigit() for c in cells[4:7]):
+                if not pr or not all(c.isdigit() for c in cells[4:7]):
+                    unread += cells[0] != "date"
+                elif int(pr.group(1)) in by_pr:
                     # A later row of the same pull request replaces the one before.
                     rounds, blockers, majors = map(int, cells[4:7])
                     by_pr[int(pr.group(1))].review = (rounds, blockers + majors)
+    return unread
 
 
 def rank(values, share):
@@ -362,7 +366,9 @@ def main():
     first = next((i for i, change in enumerate(changes) if change.time >= args.since), len(changes))
     if first == len(changes):
         sys.exit("change-numbers.py: no changes in this window")
-    add_reviews(args.repo, changes)
+    unread = add_reviews(args.repo, changes)
+    if unread:
+        print(f"{unread} rows of the review log have no pull request or no counts: read them by hand.", file=sys.stderr)
     if args.list:
         print_list(changes[first:])
     else:
