@@ -3,4 +3,5 @@
 @skip	*.md templates/*
 installer	install.sh claude/* scripts/check-install.sh	scripts/check-install.sh
 skills	AGENTS.md workspace/AGENTS.md conventions/* claude/* skills/* scripts/check-skills.py	python3 scripts/check-skills.py
+change-cost	skills/change-cost/scripts/*	python3 skills/change-cost/scripts/test_change_numbers.py
 diagram	docs/kaizenflow.* claude/commands/kaizenflow.md scripts/generate-kaizenflow-diagram.py	python3 scripts/generate-kaizenflow-diagram.py --check
