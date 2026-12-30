@@ -26,9 +26,8 @@ import subprocess
 import sys
 
 EARLY_DAYS = 14  # a line that goes away sooner than this was "replaced early"
-LONG_FILE = 800  # lines; an agent does not read a longer file as a whole
-SWEEP = 30  # a change of more source files says nothing about pairs of files
 PAIR_MIN = 4  # changes that two files must share to be a pair
+PAIR_SCORE = 0.25  # together² / (changes of a × changes of b): 1 = always together
 
 SOURCE = set(
     "rs c cc cpp cxx h hh hpp hxx ts tsx js jsx mjs cjs vue svelte py go java kt swift cs rb php"
@@ -90,6 +89,13 @@ def kind_of(title, branch):
 def area(path):
     """The first two folders: crates/core, web/src, src/engine."""
     return "/".join(path.split("/")[:-1][:2]) or "."
+
+
+def language(path):
+    extension = path.rsplit(".", 1)[-1]
+    if extension in ("ts", "tsx", "js", "jsx", "mjs", "cjs"):
+        return "ts"
+    return "cpp" if extension in ("c", "cc", "cpp", "cxx", "h", "hh", "hpp", "hxx") else extension
 
 
 def class_of(path, extra):
@@ -294,33 +300,27 @@ def report(repo, changes, first, tree, replaced, extra):
     for change in window:
         paths = sorted(change.files["source"])
         touched.update(paths)
-        if len(paths) <= SWEEP:
-            together.update(p for p in itertools.combinations(paths, 2) if area(p[0]) != area(p[1]))
-    pairs = [(n / min(touched[a], touched[b]), n, a, b) for (a, b), n in together.items() if n >= PAIR_MIN]
-    pairs = sorted((p for p in pairs if p[0] >= 0.5 and p[2] in tree and p[3] in tree), reverse=True)
+        together.update(p for p in itertools.combinations(paths, 2) if area(p[0]) != area(p[1]))
+    pairs = [(n * n / (touched[a] * touched[b]), n, a, b) for (a, b), n in together.items() if n >= PAIR_MIN]
+    pairs = sorted((p for p in pairs if p[0] >= PAIR_SCORE and p[2] in tree and p[3] in tree), reverse=True)
     print("\n## Files in different areas that change together\n")
-    for _, n, a, b in pairs[:8]:
-        print(f"- {n} times: {a} (of {touched[a]}) and {b} (of {touched[b]})")
-    print(f"{len(pairs)} pairs in total." if pairs else "None.")
+    # No compiler sees a link between two languages, so these pairs come first.
+    for title, same in (("Two languages", False), ("One language", True)):
+        group = [p for p in pairs if (language(p[2]) == language(p[3])) == same]
+        print(f"- {title}: {len(group)} pairs")
+        for _, n, a, b in group[:5]:
+            print(f"  - {n} times: {a} (of {touched[a]}) and {b} (of {touched[b]})")
 
     print("\n## Size at the end of the window\n")
     lines = collections.Counter()
     inline = inline_test_lines(repo, window[-1].sha, tree)
-    sizes = {}
     for path, origins in tree.items():
         kind = class_of(path, extra)
         tests = inline.get(path, 0) if kind == "source" else 0
         lines[kind] += len(origins) - tests
         lines["test"] += tests
-        if kind == "source":
-            sizes[path] = len(origins)
-    print(f"- Source {lines['source']} lines, tests {lines['test']}: ", end="")
+    print(f"Source {lines['source']} lines, tests {lines['test']}: ", end="")
     print(f"{lines['test'] / max(lines['source'], 1):.1f} test lines for each source line. Docs {lines['docs']}.")
-    long = [path for path, n in sizes.items() if n > LONG_FILE]
-    print(f"- Source files of more than {LONG_FILE} lines, inline tests included: {len(long)} of {len(sizes)}.")
-    print("- Changed most often:")
-    for path, n in [item for item in touched.most_common() if item[0] in sizes][:8]:
-        print(f"  - {path}: {percent(n, len(window))} of the changes, {sizes[path]} lines")
 
     authors = collections.Counter()
     span = [f"{changes[first - 1].sha}..{window[-1].sha}"] if first else [window[-1].sha]

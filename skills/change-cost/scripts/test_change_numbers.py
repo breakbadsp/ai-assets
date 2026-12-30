@@ -87,6 +87,17 @@ class ChangeNumbers(unittest.TestCase):
     def test_extra_class(self):
         self.assertEqual(self.rows("--generated", "web/*")["#1"]["+source"], "14")
 
+    def test_pairs(self):
+        for n in range(4):
+            self.write("core/x.rs", f"{n}\n")
+            self.write("web/x.ts", f"{n}\n")
+            self.write("web/y.ts", f"{n}\n")
+            self.commit("2026-02-01", f"feat: {n}")
+        text = self.run_script("--since", "2026-02-01")
+        self.assertIn("- Two languages: 2 pairs\n", text)  # x.ts and y.ts are in one area
+        self.assertIn("  - 4 times: core/x.rs (of 4) and web/x.ts (of 4)\n", text)
+        self.assertIn("- One language: 0 pairs\n", text)
+
     def test_report(self):
         text = self.run_script()
         self.assertIn("Source lines replaced within 14 days: 2, 9 % of the 22 that were added.", text)

@@ -28,16 +28,22 @@ no last run: the whole history, or the last 8 weeks when that is more than about
 
 1. **Last run.** Read the newest report in the folder above. List its actions, lessons,
    and walks. Without one, this run is the baseline. Read `AGENTS.md` and `README.md` of the
-   repository for its goal and rules, not its whole design document.
-2. **Numbers.** Run `scripts/change-numbers.py <repo> --since <date>`. When there is a last
-   run, run it also for that window with `--since` and `--until`. It reads the default branch
+   repository for its goal and rules, not its whole design document. Write down the limits
+   that the owner gave at the start (users, volume, restart, who upgrades it) and the first
+   version that stored data or gave others an interface. Later steps judge with these.
+2. **Numbers.** Run
+   `$HOME/ai/skills/change-cost/scripts/change-numbers.py <repo> --since <date>`. When there
+   is a last run, run it also for that window with `--since` and `--until`. It reads the default branch
    of `origin` as it was last fetched. `--list` gives one row for each change. Numbers point
    at places to read. They are not verdicts.
 3. **Who analyses.** The script prints the co-authors. If you are the model that wrote most
    of the code and a model from another provider is available, change the roles: it does
-   steps 4 to 7 and writes the draft, and you do step 8. Say which model did what.
-4. **Sample.** Choose 8 to 15 changes and say why: add, change, remove, and fix, as far as
-   the window has them, from its start and its end, good and bad ones. Read them with
+   steps 4 to 7 and writes the draft, and you do step 8 with your own view written before you
+   read the draft. Say which model did what.
+4. **Sample.** First trace one fault that reached the default branch and one change that was
+   cheap. Then choose the rest, 8 to 15 changes in total, and say why: add, change, remove,
+   and fix, as far as the window has them, good and bad ones. Take a change together with
+   the later one that replaced or repaired it: these pairs show the most. Read them with
    `gh pr view <n> --comments` and `git show`, and answer the questions in
    [the method](references/method.md).
 5. **Walks.** On the code of today, walk through 3 or 4 typical next changes without
@@ -49,8 +55,9 @@ no last run: the whole history, or the last 8 weeks when that is more than about
    fault that was merged: did a review see it before, and it was merged anyway?
 7. **Root causes.** Put each cause in one group: a wrong decision with what was known then,
    a need that came later, a missing rule, or a fault of the process. "The structure makes
-   it expensive" is a symptom: name the decision or the need that made the structure.
-   Write your draft.
+   it expensive" is a symptom: name the decision or the need that made the structure. For a
+   late need, name the question that would have brought it out at the start, and the work
+   that was done two times. Write your draft.
 8. **Second view.** Follow "The second model" in the method: its own view first, then an
    attack on your draft. Check each objection against the code. You decide.
 9. **Report** in the form below, and save it.
