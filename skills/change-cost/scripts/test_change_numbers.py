@@ -84,6 +84,19 @@ class ChangeNumbers(unittest.TestCase):
     def test_window(self):
         self.assertEqual(list(self.rows("--since", "2026-01-02", "--until", "2026-01-31")), ["#2"])
 
+    def test_window_counts_lines_that_it_replaced(self):
+        text = self.run_script("--since", "2026-01-02", "--until", "2026-01-31")
+        self.assertIn("Source lines: 5 added, 2 removed. Of the removed ones, 2 (100 %) were less than 14 days old.", text)
+        text = self.run_script("--since", "2026-01-31")
+        self.assertIn("Source lines: 1 added, 1 removed. Of the removed ones, 0 (0 %) were less than 14 days old.", text)
+
+    def test_a_fix_that_removes_is_a_fix(self):
+        for title in ("fix: drop a file", "feat: drop a feature", "Remove a feature"):
+            self.write("core/x.rs", title)
+            self.commit("2026-02-01", title)
+        kinds = [row["kind"] for row in self.rows("--since", "2026-02-01").values()]
+        self.assertEqual(kinds, ["fix", "remove", "remove"])
+
     def test_extra_class(self):
         self.assertEqual(self.rows("--generated", "web/*")["#1"]["+source"], "14")
 
@@ -100,7 +113,7 @@ class ChangeNumbers(unittest.TestCase):
 
     def test_report(self):
         text = self.run_script()
-        self.assertIn("Source lines replaced within 14 days: 2, 9 % of the 22 that were added.", text)
+        self.assertIn("Source lines: 22 added, 3 removed. Of the removed ones, 2 (67 %) were less than 14 days old.", text)
         self.assertIn("#1 lost 2 lines to #2 after 4 days", text)
         self.assertIn("Reviews: 1 of 3 changes have a row in the log. Blockers and majors for each: 4.0.", text)
         self.assertIn("Source 17 lines, tests 3:", text)  # 2 of them are the inline tests of the Rust file

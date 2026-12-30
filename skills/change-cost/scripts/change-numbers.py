@@ -81,7 +81,7 @@ def kind_of(title, branch):
     words = (prefix.group(1) if prefix else "", branch.split("/")[0] if "/" in branch else "")
     kind = next((KINDS[word.lower()] for word in words if word.lower() in KINDS), "unknown")
     subject = title[prefix.end() :] if prefix else title
-    if kind not in ("docs", "test", "chore") and re.match(r"(remove|delete|drop|revert)\b", subject, re.I):
+    if kind not in ("fix", "docs", "test", "chore") and re.match(r"(remove|delete|drop|revert)\b", subject, re.I):
         return "remove"
     return kind
 
@@ -278,10 +278,12 @@ def report(repo, changes, first, tree, replaced, extra):
         ]
         print(f"| {kind} | {len(group)} | {' | '.join(cells)} |")
 
-    added = sum(c.added for c in window)
+    added, removed = sum(c.added for c in window), sum(c.removed for c in window)
+    # Count a replaced line in the window that replaced it. Counted in the window that added it,
+    # a line that goes away just after the end of a window would be in no run.
     early = {pair: n for pair, n in replaced.items() if pair[1] >= first}
-    print(f"\n## Rework\n\n- Source lines replaced within {EARLY_DAYS} days: {sum(early.values())}, ", end="")
-    print(f"{percent(sum(early.values()), added)} of the {added} that were added.")
+    print(f"\n## Rework\n\n- Source lines: {added} added, {removed} removed. Of the removed ones, ", end="")
+    print(f"{sum(early.values())} ({percent(sum(early.values()), removed)}) were less than {EARLY_DAYS} days old.")
     # Lines that a change replaces inside its own series of commits never reach the first-parent history.
     for (origin, now), n in sorted(early.items(), key=lambda item: -item[1])[:6]:
         days = (changes[now].time - changes[origin].time) // 86400

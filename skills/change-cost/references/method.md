@@ -7,7 +7,7 @@ Read this at steps 2, 4, 5, and 8.
 | Number | What it decides |
 | --- | --- |
 | Source files and areas for each kind of change | A high spread for one kind: walk that kind, and look for a missing owner or a copy that is kept equal by hand. Test and generated files are counted apart, because a wide change can be cheap. |
-| Source lines replaced within 14 days | Read the pairs that the script lists. They are the first candidates for the sample: was it a sound first step or a wrong assumption? |
+| Removed source lines that were less than 14 days old | In a young repository the part is high by nature: compare the count with the added lines. Read the pairs that the script lists. They are the first candidates for the sample: was it a sound first step or a wrong assumption? |
 | Part of the changes that are fixes | When it grows, read what the reviews and the tests did not see. |
 | Blockers and majors, and second rounds | High values with few fixes: faults are found late but before the merge. Move the check before the review. |
 | Files in different areas that change together | Look for the link in the code. A pair with no link is a copy, or an agreement that only people know. Two languages come first, because no compiler checks them. |
