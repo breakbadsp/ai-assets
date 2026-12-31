@@ -8,6 +8,11 @@ The route follows one x86-64 load with 4 KiB pages. The example maps virtual pag
 
 The diagram shows logical dependencies. Translation and L1 lookup can overlap, and page table reads can hit in cache. The RAM stop assumes a local read with no other core supplying the line. [Address translation and cache lookup](https://csapp.cs.cmu.edu/3e/ics3/vm/corei7addrtrans.pdf) · [Page tables and faults](https://docs.kernel.org/mm/page_tables.html)
 
+### Follow the same byte
+
+- [Page table walk](page-table-walk.png) · 1920 × 1080. A TLB miss starts a four-level walk. The example uses invented table bases and decimal indices. At the page directory, index 145 puts the entry at `0x9000 + 145 × 8 = 0x9488`. That entry points to the page table at `0xD000`. [x86-64 paging](https://www.isec.tugraz.at/teaching/materials/os/tutorials/paging-on-intel-x86-64/)
+- [Inside the L1 cache](cpu-cache.png) · 1920 × 1080. The physical address `0x07C21ABC` selects set 42 and byte 60 of a 64-byte line. In this snapshot, way 5 holds the matching tag. The line can occupy any of the eight ways in that set. [Cache organization](https://www.cs.cmu.edu/~18213/lectures/10-cache-memories.pdf#page=30)
+
 ## Memory latency
 
 - [Logarithmic chart](memory-latency.png) · 1920 × 1080
