@@ -10,9 +10,12 @@ The diagram shows logical dependencies. Translation and L1 lookup can overlap, a
 
 ## Memory latency
 
-[Download the 1920 × 1080 PNG](memory-latency.png).
+- [Logarithmic chart](memory-latency.png) · 1920 × 1080
+- [Night Run](night-run/memory-latency.png) · 1920 × 1080
 
-The wallpaper compares representative access times on a logarithmic scale. Its examples come from several sources and the illustrations are stylized. Actual latency depends on the hardware and workload.
+Night Run stretches each 4 GHz clock cycle to one second. Multiply the displayed nanoseconds by four to get seconds on the orange row. For example, 45 µs is 45,000 ns, which becomes 180,000 seconds or 50 hours.
+
+Both designs use the same example times from several sources. Actual latency depends on the hardware and workload.
 
 | Tier | Basis |
 | --- | --- |
