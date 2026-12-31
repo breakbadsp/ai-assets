@@ -1,4 +1,14 @@
-# Memory latency wallpaper
+# Memory wallpapers
+
+## Virtual to physical
+
+[Download the 1920 × 1080 PNG](tlb.png).
+
+The route follows one x86-64 load with 4 KiB pages. The example maps virtual page `0x12345` to physical frame `0x07C21`. Both addresses keep the same 12-bit offset, `0xABC`.
+
+The diagram shows logical dependencies. Translation and L1 lookup can overlap, and page table reads can hit in cache. The RAM stop assumes a local read with no other core supplying the line. [Address translation and cache lookup](https://csapp.cs.cmu.edu/3e/ics3/vm/corei7addrtrans.pdf) · [Page tables and faults](https://docs.kernel.org/mm/page_tables.html)
+
+## Memory latency
 
 [Download the 1920 × 1080 PNG](memory-latency.png).
 
