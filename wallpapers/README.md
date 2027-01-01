@@ -1,4 +1,9 @@
-# Memory wallpapers
+# Wallpapers
+
+## CPU features
+
+- [Nine wallpapers](danluu-cpu-features/) · 1344 × 756. Topics include caches, instruction execution, memory ordering, parallelism and virtualization.
+- [Ten Gemini diagrams](danluu-cpu-features-gemini/) · 2720 × 1530. Topics include huge pages, x86 atomics, branch prediction, CPU and GPU design, and specialized accelerators.
 
 ## Virtual to physical
 
@@ -14,6 +19,14 @@ The diagram shows logical dependencies. Translation and L1 lookup can overlap, a
 - [Cache lines](cpu-cache.png) · 1920 × 1080. The byte at `0x07C21ABC` sits at offset 60 in the line starting at `0x07C21A80`. An 8-byte load takes four bytes from that line and four from the next. The bars illustrate the hierarchy. Their widths are schematic, and the latency estimates use the sources below. [AMD Zen 4 load alignment, p. 17](https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=17)
 
 The strips show the last 16 bytes of one line and the first 16 of the next. For a load of `N` bytes, a split occurs when `(address % boundary_size) + N > boundary_size`. Use 64 for a line and 4096 for a 4 KiB page. At `0x12345FFC`, the second half starts on virtual page `0x12346`, which can map to a different physical frame. Both translations can hit in the TLB. A missing translation can trigger a walk, and a missing or inaccessible page can fault.
+
+## Page faults
+
+[How a page fault works](page-fault.png) · 2720 × 1530. Follow a memory access from the page table walk through Linux fault handling to the instruction retry.
+
+## Memory wall
+
+[Memory wall, caches and prefetching](memory-wall.png) · 2688 × 1512. The diagram compares random access with a sequential scan.
 
 ## Memory latency
 
