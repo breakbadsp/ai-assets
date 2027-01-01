@@ -11,7 +11,9 @@ The diagram shows logical dependencies. Translation and L1 lookup can overlap, a
 ### Follow the same byte
 
 - [Page table walk](page-table-walk.png) · 1920 × 1080. A TLB miss starts a four-level walk. The example uses invented table bases and decimal indices. At the page directory, index 145 puts the entry at `0x9000 + 145 × 8 = 0x9488`. That entry points to the page table at `0xD000`. [x86-64 paging](https://www.isec.tugraz.at/teaching/materials/os/tutorials/paging-on-intel-x86-64/)
-- [Inside the L1 cache](cpu-cache.png) · 1920 × 1080. The physical address `0x07C21ABC` selects set 42 and byte 60 of a 64-byte line. In this snapshot, way 5 holds the matching tag. The line can occupy any of the eight ways in that set. [Cache organization](https://www.cs.cmu.edu/~18213/lectures/10-cache-memories.pdf#page=30)
+- [Cache lines](cpu-cache.png) · 1920 × 1080. The byte at `0x07C21ABC` sits at offset 60 in the line starting at `0x07C21A80`. An 8-byte load takes four bytes from that line and four from the next. The bars illustrate the hierarchy. Their widths are schematic, and the latency estimates use the sources below. [AMD Zen 4 load alignment, p. 17](https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=17)
+
+The strips show the last 16 bytes of one line and the first 16 of the next. For a load of `N` bytes, a split occurs when `(address % boundary_size) + N > boundary_size`. Use 64 for a line and 4096 for a 4 KiB page. At `0x12345FFC`, the second half starts on virtual page `0x12346`, which can map to a different physical frame. Both translations can hit in the TLB. A missing translation can trigger a walk, and a missing or inaccessible page can fault.
 
 ## Memory latency
 
