@@ -17,6 +17,10 @@ The diagram shows logical dependencies. Translation and L1 lookup can overlap, a
 
 The strips show the last 16 bytes of one line and the first 16 of the next. For a load of `N` bytes, a split occurs when `(address % boundary_size) + N > boundary_size`. Use 64 for a line and 4096 for a 4 KiB page. At `0x12345FFC`, the second half starts on virtual page `0x12346`, which can map to a different physical frame. Both translations can hit in the TLB. A missing translation can trigger a walk, and a missing or inaccessible page can fault.
 
+## Page faults
+
+[How a page fault works](page-fault.png) · 2720 × 1530. Follow a memory access from the page table walk through Linux fault handling to the instruction retry.
+
 ## Memory latency
 
 - [Logarithmic chart](memory-latency.png) · 1920 × 1080
