@@ -1,6 +1,9 @@
 # Wallpapers
 
-[CPU features](danluu-cpu-features/) · Nine 1344 × 756 PNGs covering caches, instruction execution, memory ordering, parallelism and virtualization.
+## CPU features
+
+- [Nine wallpapers](danluu-cpu-features/) · 1344 × 756. Topics include caches, instruction execution, memory ordering, parallelism and virtualization.
+- [Ten Gemini diagrams](danluu-cpu-features-gemini/) · 2720 × 1530. Topics include huge pages, x86 atomics, branch prediction, CPU and GPU design, and specialized accelerators.
 
 ## Virtual to physical
 
