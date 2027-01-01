@@ -24,6 +24,10 @@ The strips show the last 16 bytes of one line and the first 16 of the next. For 
 
 [How a page fault works](page-fault.png) · 2720 × 1530. Follow a memory access from the page table walk through Linux fault handling to the instruction retry.
 
+## Memory wall
+
+[Memory wall, caches and prefetching](memory-wall.png) · 2688 × 1512. The diagram compares random access with a sequential scan.
+
 ## Memory latency
 
 - [Logarithmic chart](memory-latency.png) · 1920 × 1080
